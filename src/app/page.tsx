@@ -30,24 +30,33 @@ export default async function HomePage() {
     }
   }
 
-  const lessons = await prisma.lesson.findMany({
-    orderBy: [{ section: "asc" }, { order: "asc" }],
-    include: {
-      questions: {
-        orderBy: { createdAt: "asc" },
-      },
-    },
-  });
+  let lessons: LessonItem[] = [];
+  let allQuestions: QuestionItem[] = [];
 
-  const allQuestions = await prisma.question.findMany({
-    orderBy: { createdAt: "asc" },
-  });
+  try {
+    const dbLessons = await prisma.lesson.findMany({
+      orderBy: [{ section: "asc" }, { order: "asc" }],
+      include: {
+        questions: {
+          orderBy: { createdAt: "asc" },
+        },
+      },
+    });
+    lessons = dbLessons as unknown as LessonItem[];
+
+    const dbQuestions = await prisma.question.findMany({
+      orderBy: { createdAt: "asc" },
+    });
+    allQuestions = dbQuestions as unknown as QuestionItem[];
+  } catch (err) {
+    console.error("Database unavailable during render:", err);
+  }
 
   return (
     <SatApp
       initialUser={initialUser}
-      lessons={lessons as unknown as LessonItem[]}
-      allQuestions={allQuestions as unknown as QuestionItem[]}
+      lessons={lessons}
+      allQuestions={allQuestions}
     />
   );
 }
