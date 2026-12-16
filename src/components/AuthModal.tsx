@@ -1,0 +1,333 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  X,
+  Sparkles,
+  Lock,
+  Mail,
+  User,
+  ArrowRight,
+  ArrowLeft,
+  CheckCircle2,
+} from "lucide-react";
+import type { UserProfile } from "@/types/sat";
+
+interface AuthModalProps {
+  open: boolean;
+  initialMode?: "login" | "register";
+  onClose: () => void;
+  onSuccess: (user: UserProfile) => void;
+}
+
+const TARGET_LEVELS = [
+  { id: "1000-1200 Starter", label: "🌱 1000–1200 Starter", desc: "Build core foundations" },
+  { id: "1200-1400 Builder", label: "🚀 1200–1400 Builder", desc: "Accelerate accuracy & speed" },
+  { id: "1400-1600 Master", label: "👑 1400–1600 Master", desc: "Elite top-1% mastery" },
+];
+
+export function AuthModal({
+  open,
+  initialMode = "login",
+  onClose,
+  onSuccess,
+}: AuthModalProps) {
+  const [mode, setMode] = useState<"login" | "register">(initialMode);
+  const [step, setStep] = useState<1 | 2>(1);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [targetLevel, setTargetLevel] = useState("1200-1400 Builder");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setMode(initialMode);
+      setStep(1);
+      setError(null);
+    }
+  }, [open, initialMode]);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+
+    if (mode === "register" && step === 1) {
+      if (!name.trim() || !email.trim() || password.length < 6) {
+        setError("Please enter your name, valid email, and 6+ character password.");
+        return;
+      }
+      setStep(2);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const endpoint =
+        mode === "login" ? "/api/auth/login" : "/api/auth/register";
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          mode === "login"
+            ? { email, password }
+            : { name, email, password, targetLevel }
+        ),
+      });
+      const data = (await res.json()) as {
+        user?: UserProfile;
+        error?: string;
+      };
+      if (!res.ok || !data.user) {
+        setError(data.error || "Authentication failed.");
+        return;
+      }
+      onSuccess(data.user);
+      onClose();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+        >
+          <motion.div
+            initial={{ scale: 0.95, y: 12 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.95, y: 12 }}
+            className="w-full max-w-md rounded-2xl bg-[#FAF9F6] border border-stone-200 shadow-2xl p-6 relative"
+          >
+            <button
+              onClick={onClose}
+              className="absolute right-4 top-4 rounded-lg p-1.5 text-stone-500 hover:bg-stone-200/60"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-2 text-amber-600 font-semibold text-sm mb-1">
+              <Sparkles className="w-4 h-4" />
+              <span>SAT 1600 New Year Edition</span>
+            </div>
+            <h2 className="text-2xl font-bold text-[#111827] mb-4">
+              {mode === "login"
+                ? "Welcome back"
+                : step === 1
+                ? "Step 1: Your SAT Goal"
+                : "Step 2: Confirm & Launch"}
+            </h2>
+
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-stone-200/70 mb-5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("login");
+                  setStep(1);
+                  setError(null);
+                }}
+                className={`py-2 rounded-lg text-sm font-semibold transition ${
+                  mode === "login"
+                    ? "bg-white text-[#111827] shadow-sm"
+                    : "text-stone-600 hover:text-[#111827]"
+                }`}
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("register");
+                  setStep(1);
+                  setError(null);
+                }}
+                className={`py-2 rounded-lg text-sm font-semibold transition ${
+                  mode === "register"
+                    ? "bg-white text-[#111827] shadow-sm"
+                    : "text-stone-600 hover:text-[#111827]"
+                }`}
+              >
+                Register
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {mode === "register" && step === 2 ? (
+                <motion.div
+                  key="step2"
+                  initial={{ opacity: 0, x: 14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="space-y-4"
+                >
+                  <div className="rounded-2xl bg-white border border-stone-200 p-4 space-y-2.5 text-sm">
+                    <div className="flex items-center gap-2 font-bold text-emerald-700">
+                      <CheckCircle2 className="w-4 h-4" />
+                      Ready to create your account
+                    </div>
+                    <div className="text-stone-600">
+                      <span className="font-semibold text-[#111827]">Name:</span>{" "}
+                      {name}
+                    </div>
+                    <div className="text-stone-600">
+                      <span className="font-semibold text-[#111827]">Email:</span>{" "}
+                      {email}
+                    </div>
+                    <div className="text-stone-600">
+                      <span className="font-semibold text-[#111827]">
+                        Target Level:
+                      </span>{" "}
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold text-xs">
+                        {targetLevel}
+                      </span>
+                    </div>
+                  </div>
+
+                  {error && (
+                    <div className="text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                      {error}
+                    </div>
+                  )}
+
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setStep(1)}
+                      className="px-4 py-3 rounded-xl bg-white border border-stone-200 border-b-3 border-b-stone-300 text-sm font-semibold inline-flex items-center gap-1"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                      Back
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#111827] font-bold text-sm border-b-4 border-amber-700 active:border-b-0 active:translate-y-1 transition-all disabled:opacity-60"
+                    >
+                      {loading ? "Creating Account..." : "Confirm & Start Studying"}
+                    </button>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="step1"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="space-y-3.5"
+                >
+                  {mode === "register" && (
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">
+                        Full Name
+                      </label>
+                      <div className="relative">
+                        <User className="w-4 h-4 text-stone-400 absolute left-3 top-3.5" />
+                        <input
+                          type="text"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Alex Rivera"
+                          className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">
+                      Email Address
+                    </label>
+                    <div className="relative">
+                      <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-3.5" />
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">
+                      Password
+                    </label>
+                    <div className="relative">
+                      <Lock className="w-4 h-4 text-stone-400 absolute left-3 top-3.5" />
+                      <input
+                        type="password"
+                        required
+                        minLength={6}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      />
+                    </div>
+                  </div>
+
+                  {mode === "register" && (
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">
+                        SAT Target Level
+                      </label>
+                      <div className="grid grid-cols-1 gap-2">
+                        {TARGET_LEVELS.map((lvl) => (
+                          <button
+                            key={lvl.id}
+                            type="button"
+                            onClick={() => setTargetLevel(lvl.id)}
+                            className={`p-2.5 rounded-xl border text-left transition flex items-center justify-between ${
+                              targetLevel === lvl.id
+                                ? "bg-amber-50 border-amber-400 text-[#111827]"
+                                : "bg-white border-stone-200 text-stone-600 hover:bg-stone-50"
+                            }`}
+                          >
+                            <span className="text-xs font-bold">{lvl.label}</span>
+                            <span className="text-[11px] text-stone-500">
+                              {lvl.desc}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {error && (
+                    <div className="text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                      {error}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#111827] font-bold text-sm border-b-4 border-amber-700 active:border-b-0 active:translate-y-1 transition-all disabled:opacity-60 inline-flex items-center justify-center gap-2"
+                  >
+                    {loading
+                      ? "Signing In..."
+                      : mode === "login"
+                      ? "Sign In & Start Studying"
+                      : "Continue to Step 2"}
+                    {mode === "register" && <ArrowRight className="w-4 h-4" />}
+                  </button>
+                </motion.div>
+              )}
+            </form>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

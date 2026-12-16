@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String        @id @default(cuid())
+  name          String
+  email         String        @unique
+  passwordHash  String
+  role          String        @default("STUDENT") // "STUDENT" | "ADMIN"
+  targetLevel   String        @default("1200-1400 Builder")
+  xp            Int           @default(0)
+  streak        Int           @default(1)
+  isOnline      Boolean       @default(false)
+  lastLoginAt   DateTime?
+  lastLogoutAt  DateTime?
+  lastActiveAt  DateTime?
+  currentTarget String?       // Exact lesson or question ID being solved
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  logs          ActivityLog[]
+}
+
+model Lesson {
+  id          String     @id @default(cuid())
+  title       String
+  section     String     // "MATH" | "READING"
+  description String
+  order       Int
+  slidesJson  String     // JSON array of { title, content, formula? }
+  createdAt   DateTime   @default(now())
+  questions   Question[]
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  lessonId    String?
+  lesson      Lesson?  @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  section     String   // "MATH" | "READING"
+  difficulty  String   // "EASY" | "MEDIUM" | "HARD"
+  passage     String?
+  prompt      String
+  optionsJson String   // JSON array of 4 strings
+  correctIdx  Int      // 0-3
+  explanation String
+  createdAt   DateTime @default(now())
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action    String   // "LOGIN" | "LOGOUT" | "HEARTBEAT" | "ANSWER_CORRECT" | "ANSWER_WRONG" | "LESSON_COMPLETE" | "PASSWORD_RESET"
+  detail    String?
+  createdAt DateTime @default(now())
+}
