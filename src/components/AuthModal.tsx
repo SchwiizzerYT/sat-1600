@@ -33,19 +33,25 @@ export function AuthModal({
   onClose,
   onSuccess,
 }: AuthModalProps) {
-  const [mode, setMode] = useState<"login" | "register">(initialMode);
+  const [mode, setMode] = useState<"otp" | "login" | "register">(
+    initialMode === "register" ? "register" : "otp"
+  );
   const [step, setStep] = useState<1 | 2>(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [otpCode, setOtpCode] = useState("");
+  const [otpToken, setOtpToken] = useState<string | null>(null);
   const [targetLevel, setTargetLevel] = useState("1200-1400 Builder");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setMode(initialMode);
+      setMode(initialMode === "register" ? "register" : "otp");
       setStep(1);
+      setOtpToken(null);
+      setOtpCode("");
       setError(null);
     }
   }, [open, initialMode]);
@@ -53,6 +59,50 @@ export function AuthModal({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+
+    if (mode === "otp") {
+      setLoading(true);
+      try {
+        if (!otpToken) {
+          const res = await fetch("/api/auth/otp/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, name, targetLevel }),
+          });
+          const data = (await res.json()) as {
+            ok?: boolean;
+            otpToken?: string;
+            error?: string;
+          };
+          if (!res.ok || !data.otpToken) {
+            setError(data.error || "Failed to send verification code.");
+            return;
+          }
+          setOtpToken(data.otpToken);
+        } else {
+          const res = await fetch("/api/auth/otp/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ otpToken, code: otpCode }),
+          });
+          const data = (await res.json()) as {
+            user?: UserProfile;
+            error?: string;
+          };
+          if (!res.ok || !data.user) {
+            setError(data.error || "Invalid verification code.");
+            return;
+          }
+          onSuccess(data.user);
+          onClose();
+        }
+      } catch {
+        setError("Network error. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
 
     if (mode === "register" && step === 1) {
       if (!name.trim() || !email.trim() || password.length < 6) {
@@ -128,7 +178,23 @@ export function AuthModal({
                 : "Step 2: Confirm & Launch"}
             </h2>
 
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-stone-200/70 mb-4">
+            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-stone-200/70 mb-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("otp");
+                  setOtpToken(null);
+                  setOtpCode("");
+                  setError(null);
+                }}
+                className={`py-2 rounded-lg text-xs font-semibold transition ${
+                  mode === "otp"
+                    ? "bg-white text-[#111827] shadow-sm"
+                    : "text-stone-600 hover:text-[#111827]"
+                }`}
+              >
+                Gmail Code
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -136,13 +202,13 @@ export function AuthModal({
                   setStep(1);
                   setError(null);
                 }}
-                className={`py-2 rounded-lg text-sm font-semibold transition ${
+                className={`py-2 rounded-lg text-xs font-semibold transition ${
                   mode === "login"
                     ? "bg-white text-[#111827] shadow-sm"
                     : "text-stone-600 hover:text-[#111827]"
                 }`}
               >
-                Sign In
+                Password
               </button>
               <button
                 type="button"
@@ -151,7 +217,7 @@ export function AuthModal({
                   setStep(1);
                   setError(null);
                 }}
-                className={`py-2 rounded-lg text-sm font-semibold transition ${
+                className={`py-2 rounded-lg text-xs font-semibold transition ${
                   mode === "register"
                     ? "bg-white text-[#111827] shadow-sm"
                     : "text-stone-600 hover:text-[#111827]"
@@ -195,7 +261,65 @@ export function AuthModal({
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              {mode === "register" && step === 2 ? (
+              {mode === "otp" ? (
+                <div className="space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">
+                      Gmail Address
+                    </label>
+                    <div className="relative">
+                      <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-3.5" />
+                      <input
+                        type="email"
+                        required
+                        disabled={Boolean(otpToken)}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@gmail.com"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 disabled:bg-stone-100"
+                      />
+                    </div>
+                  </div>
+
+                  {otpToken && (
+                    <div>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">
+                        6-Digit Verification Code
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        maxLength={6}
+                        value={otpCode}
+                        onChange={(e) => setOtpCode(e.target.value)}
+                        placeholder="123456"
+                        className="w-full px-3 py-2.5 rounded-xl border border-amber-400 bg-white text-center text-lg font-mono font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      />
+                      <p className="text-[11px] text-stone-500 mt-1">
+                        Code sent from javalaradash@gmail.com to {email}
+                      </p>
+                    </div>
+                  )}
+
+                  {error && (
+                    <div className="text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                      {error}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#111827] font-bold text-sm border-b-4 border-amber-700 active:border-b-0 active:translate-y-1 transition-all disabled:opacity-60"
+                  >
+                    {loading
+                      ? "Please wait..."
+                      : otpToken
+                      ? "Verify Code & Sign In"
+                      : "Send 6-Digit Code to Gmail"}
+                  </button>
+                </div>
+              ) : mode === "register" && step === 2 ? (
                 <motion.div
                   key="step2"
                   initial={{ opacity: 0, x: 14 }}
