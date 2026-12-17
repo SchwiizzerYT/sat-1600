@@ -10,22 +10,38 @@ export default async function HomePage() {
 
   let initialUser: UserProfile | null = null;
   if (session) {
-    const dbUser = await prisma.user.findUnique({
-      where: { id: session.userId },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        targetLevel: true,
-        xp: true,
-        streak: true,
-      },
-    });
-    if (dbUser) {
+    try {
+      const dbUser = await prisma.user.findUnique({
+        where: { id: session.userId },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          targetLevel: true,
+          xp: true,
+          streak: true,
+        },
+      });
+      if (dbUser) {
+        initialUser = {
+          ...dbUser,
+          role: dbUser.role === "ADMIN" ? "ADMIN" : "STUDENT",
+        };
+      }
+    } catch {
+      // Fallback to JWT session if DB is unavailable
+    }
+
+    if (!initialUser) {
       initialUser = {
-        ...dbUser,
-        role: dbUser.role === "ADMIN" ? "ADMIN" : "STUDENT",
+        id: session.userId,
+        name: session.name,
+        email: session.email,
+        role: session.role,
+        targetLevel: "1200-1400 Builder",
+        xp: 0,
+        streak: 1,
       };
     }
   }
