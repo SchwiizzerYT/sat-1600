@@ -229,4 +229,100 @@ export const DEFAULT_LESSONS: LessonItem[] = [
     ]),
     questions: DEFAULT_QUESTIONS.filter((q) => q.section === "READING"),
   },
+  {
+    id: "lesson-math-2",
+    title: "Quadratics & Parabolas",
+    section: "MATH",
+    description:
+      "Master vertex form, discriminant rules, and finding roots/minimums in seconds.",
+    order: 2,
+    slidesJson: JSON.stringify([
+      {
+        title: "1. Vertex Form Mastery",
+        content:
+          "When a quadratic is written in vertex form, you can read the vertex (h, k) immediately without expanding.",
+        formula: "f(x) = a(x - h)^2 + k",
+        tip: "If a > 0, the parabola opens upward and k is the minimum value.",
+      },
+      {
+        title: "2. The Discriminant & Number of Solutions",
+        content:
+          "For ax^2 + bx + c = 0, the discriminant tells you how many real solutions exist.",
+        formula: "\\Delta = b^2 - 4ac",
+        tip: "Δ > 0 gives 2 real solutions, Δ = 0 gives 1 real solution, Δ < 0 gives 0 real solutions.",
+      },
+    ]),
+    questions: DEFAULT_QUESTIONS.filter((q) => q.section === "MATH"),
+  },
+  {
+    id: "lesson-math-3",
+    title: "Exponents, Ratios & Percentages",
+    section: "MATH",
+    description:
+      "Solve exponential growth/decay and multi-step percent change problems.",
+    order: 3,
+    slidesJson: JSON.stringify([
+      {
+        title: "1. Exponential Growth & Decay",
+        content:
+          "Digital SAT word problems frequently model population or interest with exponential equations.",
+        formula: "y = a(1 \\pm r)^t",
+        tip: "a is the starting value, r is the rate as a decimal, and t is the number of time periods.",
+      },
+      {
+        title: "2. Matching Bases",
+        content:
+          "To solve exponential equations like 2^(x+3) = 32^(x-1), rewrite both sides with the same base.",
+        formula: "a^m = a^n \\implies m = n",
+        tip: "Memorize powers of 2 (up to 2^6 = 64) and powers of 3 (up to 3^4 = 81).",
+      },
+    ]),
+    questions: DEFAULT_QUESTIONS.filter((q) => q.section === "MATH"),
+  },
+  {
+    id: "lesson-reading-2",
+    title: "Rhetorical Synthesis & Transitions",
+    section: "READING",
+    description:
+      "Synthesize bulleted research notes and select the exact logical transition.",
+    order: 2,
+    slidesJson: JSON.stringify([
+      {
+        title: "1. Bullet-Point Synthesis Strategy",
+        content:
+          "SAT Rhetorical Synthesis questions give you 4–5 student notes and ask you to accomplish a specific goal.",
+        tip: "Read the GOAL in the prompt first—eliminate any choice that is true from the notes but ignores the goal.",
+      },
+      {
+        title: "2. High-Frequency SAT Transitions",
+        content:
+          "Group transitions by function: Addition (Moreover), Contrast (Nevertheless), Result (Consequently), Example (For instance).",
+        tip: "Never pick two transitions that mean the exact same thing—if 'However' and 'Nevertheless' both appear, check carefully!",
+      },
+    ]),
+    questions: DEFAULT_QUESTIONS.filter((q) => q.section === "READING"),
+  },
+  {
+    id: "lesson-reading-3",
+    title: "Standard English Conventions",
+    section: "READING",
+    description:
+      "Nail punctuation, independent clauses, subject-verb agreement, and modifiers.",
+    order: 3,
+    slidesJson: JSON.stringify([
+      {
+        title: "1. Joining Independent Clauses",
+        content:
+          "Two complete sentences can be joined by a period, a semicolon (;), or a comma + FANBOYS conjunction.",
+        tip: "A comma alone between two complete sentences is ALWAYS a comma splice (wrong on the SAT).",
+      },
+      {
+        title: "2. Dangling Modifiers",
+        content:
+          "An introductory descriptive phrase must be followed immediately by the noun it describes.",
+        tip: "After reading 'Having finished the experiment,' the very next word after the comma must be WHO finished it.",
+      },
+    ]),
+    questions: DEFAULT_QUESTIONS.filter((q) => q.section === "READING"),
+  },
 ];
