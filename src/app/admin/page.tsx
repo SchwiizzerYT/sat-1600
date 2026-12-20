@@ -169,6 +169,7 @@ export default function AdminDashboardPage() {
               <thead className="bg-stone-50 text-xs uppercase text-stone-500 border-b border-stone-200">
                 <tr>
                   <th className="px-4 py-3">User</th>
+                  <th className="px-4 py-3">Gmail / Email</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Current Problem / Lesson</th>
                   <th className="px-4 py-3">Last Login / Logout</th>
@@ -182,7 +183,6 @@ export default function AdminDashboardPage() {
                     <td className="px-4 py-3">
                       <div className="font-bold text-[#111827]">{u.name}</div>
                       <div className="text-xs text-stone-500">
-                        {u.email} •{" "}
                         <span className="font-semibold text-amber-700">
                           {u.role}
                         </span>
@@ -192,6 +192,9 @@ export default function AdminDashboardPage() {
                           </span>
                         )}
                       </div>
+                    </td>
+                    <td className="px-4 py-3 text-xs font-medium text-stone-700">
+                      {u.email}
                     </td>
                     <td className="px-4 py-3">
                       <span
