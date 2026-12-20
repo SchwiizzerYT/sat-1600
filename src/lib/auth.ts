@@ -16,7 +16,9 @@ function getSecretKey(): Uint8Array {
 }
 
 export function isAdminEmail(email: string): boolean {
-  const raw = process.env.ADMIN_EMAILS || "";
+  const raw =
+    process.env.ADMIN_EMAILS ||
+    "javalaradash@gmail.com,anasxoninoyatov3@gmail.com";
   const list = raw
     .split(",")
     .map((e) => e.trim().toLowerCase())

@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { getServerSession } from "@/lib/auth";
+import { getServerSession, isAdminEmail } from "@/lib/auth";
 import { SatApp } from "@/components/SatApp";
 import type { LessonItem, QuestionItem, UserProfile } from "@/types/sat";
 
@@ -38,11 +38,13 @@ export default async function HomePage() {
         id: session.userId,
         name: session.name,
         email: session.email,
-        role: session.role,
+        role: isAdminEmail(session.email) ? "ADMIN" : session.role,
         targetLevel: "1200-1400 Builder",
         xp: 0,
         streak: 1,
       };
+    } else if (isAdminEmail(initialUser.email)) {
+      initialUser.role = "ADMIN";
     }
   }
 

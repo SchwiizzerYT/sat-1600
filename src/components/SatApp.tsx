@@ -14,6 +14,7 @@ import {
   Calculator,
   Trophy,
   Play,
+  User as UserIcon,
 } from "lucide-react";
 import type { LessonItem, QuestionItem, UserProfile } from "@/types/sat";
 import { useActivityTracker } from "@/hooks/useActivityTracker";
@@ -35,6 +36,7 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
   const [snowEnabled, setSnowEnabled] = useState(true);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const [profileOpen, setProfileOpen] = useState(false);
 
   const [view, setView] = useState<"path" | "lesson" | "arena">("path");
   const [activeLesson, setActiveLesson] = useState<LessonItem | null>(null);
@@ -158,6 +160,41 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
                     Admin
                   </Link>
                 )}
+
+                <div className="relative">
+                  <button
+                    onClick={() => setProfileOpen((p) => !p)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827] hover:bg-stone-50"
+                  >
+                    <UserIcon className="w-3.5 h-3.5 text-amber-600" />
+                    <span className="hidden sm:inline">{user.name}</span>
+                  </button>
+
+                  {profileOpen && (
+                    <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-stone-200 shadow-xl p-4 z-50 space-y-2.5 text-xs">
+                      <div className="font-bold text-sm text-[#111827]">
+                        {user.name}
+                      </div>
+                      <div className="text-stone-500 break-all">
+                        {user.email}
+                      </div>
+                      <div className="flex items-center gap-2 pt-1">
+                        <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">
+                          {user.role}
+                        </span>
+                        {user.targetLevel && (
+                          <span className="px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-semibold">
+                            {user.targetLevel}
+                          </span>
+                        )}
+                      </div>
+                      <div className="pt-2 border-t border-stone-100 flex justify-between text-stone-600 font-semibold">
+                        <span>XP: {user.xp}</span>
+                        <span>Streak: {user.streak}d</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
 
                 <button
                   onClick={handleLogout}
