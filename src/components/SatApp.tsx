@@ -192,6 +192,12 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
                         <span>XP: {user.xp}</span>
                         <span>Streak: {user.streak}d</span>
                       </div>
+                      <Link
+                        href="/profile"
+                        className="block w-full text-center py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#111827] font-bold text-xs transition"
+                      >
+                        Open Full Profile →
+                      </Link>
                     </div>
                   )}
                 </div>

@@ -20,7 +20,7 @@ export async function middleware(req: NextRequest) {
   }
 
   const session = await verifySessionToken(token);
-  if (!session || session.role !== "ADMIN" || !isAdminEmail(session.email)) {
+  if (!session || (session.role !== "ADMIN" && !isAdminEmail(session.email))) {
     if (isAdminApi) {
       return NextResponse.json({ error: "Forbidden: Admin access required" }, { status: 403 });
     }

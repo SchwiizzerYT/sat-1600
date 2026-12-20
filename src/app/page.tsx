@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getServerSession, isAdminEmail } from "@/lib/auth";
 import { SatApp } from "@/components/SatApp";
+import { DEFAULT_LESSONS, DEFAULT_QUESTIONS } from "@/lib/defaultData";
 import type { LessonItem, QuestionItem, UserProfile } from "@/types/sat";
 
 export const instant = false;
@@ -73,8 +74,8 @@ export default async function HomePage() {
   return (
     <SatApp
       initialUser={initialUser}
-      lessons={lessons}
-      allQuestions={allQuestions}
+      lessons={lessons.length > 0 ? lessons : DEFAULT_LESSONS}
+      allQuestions={allQuestions.length > 0 ? allQuestions : DEFAULT_QUESTIONS}
     />
   );
 }
