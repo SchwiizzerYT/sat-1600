@@ -4,12 +4,11 @@ import { getServerSession, isAdminEmail } from "@/lib/auth";
 
 export async function GET() {
   const session = await getServerSession();
-  if (!session || (session.role !== "ADMIN" && !isAdminEmail(session.email))) {
+  if (!session || session.role !== "ADMIN" || !isAdminEmail(session.email)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   try {
-    // Mark users inactive for > 2 minutes as offline
     const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000);
     await prisma.user.updateMany({
       where: {
@@ -19,96 +18,136 @@ export async function GET() {
       data: { isOnline: false },
     });
 
-    const users = await prisma.user.findMany({
-      orderBy: [{ isOnline: "desc" }, { lastActiveAt: "desc" }],
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        targetLevel: true,
-        xp: true,
-        streak: true,
-        isOnline: true,
-        lastLoginAt: true,
-        lastLogoutAt: true,
-        lastActiveAt: true,
-        currentTarget: true,
-        passwordHash: true,
-        createdAt: true,
-      },
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+
+    const [users, logs, lessons, questions, activeToday, answersToday] =
+      await Promise.all([
+        prisma.user.findMany({
+          orderBy: [{ isOnline: "desc" }, { lastActiveAt: "desc" }],
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            role: true,
+            isBlocked: true,
+            targetLevel: true,
+            xp: true,
+            streak: true,
+            isOnline: true,
+            lastLoginAt: true,
+            lastLogoutAt: true,
+            lastActiveAt: true,
+            currentTarget: true,
+            passwordHash: true,
+            createdAt: true,
+          },
+        }),
+        prisma.activityLog.findMany({
+          take: 50,
+          orderBy: { createdAt: "desc" },
+          include: {
+            user: {
+              select: { name: true, email: true, role: true },
+            },
+          },
+        }),
+        prisma.lesson.findMany({
+          orderBy: [{ section: "asc" }, { order: "asc" }],
+          select: {
+            id: true,
+            title: true,
+            section: true,
+            description: true,
+            order: true,
+            slidesJson: true,
+          },
+        }),
+        prisma.question.findMany({
+          orderBy: { createdAt: "desc" },
+          select: {
+            id: true,
+            lessonId: true,
+            section: true,
+            topic: true,
+            difficulty: true,
+            passage: true,
+            prompt: true,
+            optionsJson: true,
+            correctIdx: true,
+            explanation: true,
+          },
+        }),
+        prisma.user.count({
+          where: { lastActiveAt: { gte: startOfDay } },
+        }),
+        prisma.activityLog.count({
+          where: {
+            createdAt: { gte: startOfDay },
+            action: { in: ["ANSWER_CORRECT", "ANSWER_WRONG"] },
+          },
+        }),
+      ]);
+
+    const lessonMap = new Map(lessons.map((l) => [l.id, l.title]));
+
+    const formatTarget = (target: string | null): string | null => {
+      if (!target) return null;
+      if (target.startsWith("lesson:")) {
+        const id = target.replace("lesson:", "");
+        return `Lesson: ${lessonMap.get(id) ?? id}`;
+      }
+      if (target.startsWith("quiz:")) {
+        const id = target.replace("quiz:", "");
+        return `Quiz: ${lessonMap.get(id) ?? id}`;
+      }
+      return target;
+    };
+
+    const safeUsers = users.map((u) => {
+      const authType =
+        u.passwordHash === "GOOGLE_OAUTH"
+          ? "GOOGLE_OAUTH"
+          : u.passwordHash === "GMAIL_OTP"
+          ? "GMAIL_OTP"
+          : "PASSWORD";
+
+      return {
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        role: u.role,
+        isBlocked: u.isBlocked,
+        authType,
+        targetLevel: u.targetLevel,
+        xp: u.xp,
+        streak: u.streak,
+        isOnline: u.isOnline,
+        lastLoginAt: u.lastLoginAt,
+        lastLogoutAt: u.lastLogoutAt,
+        lastActiveAt: u.lastActiveAt,
+        currentTarget: formatTarget(u.currentTarget),
+        createdAt: u.createdAt,
+      };
     });
 
-    const safeUsers = users.map((u) => ({
-      id: u.id,
-      name: u.name,
-      email: u.email,
-      role: u.role,
-      targetLevel: u.targetLevel,
-      xp: u.xp,
-      streak: u.streak,
-      isOnline: u.isOnline,
-      lastLoginAt: u.lastLoginAt,
-      lastLogoutAt: u.lastLogoutAt,
-      lastActiveAt: u.lastActiveAt,
-      currentTarget: u.currentTarget,
-      hasPasswordHash: Boolean(u.passwordHash && u.passwordHash.length > 20),
-      hashPreview: u.passwordHash ? `${u.passwordHash.slice(0, 12)}…` : "OAuth/OTP",
-      createdAt: u.createdAt,
-    }));
-
-    const logs = await prisma.activityLog.findMany({
-      take: 40,
-      orderBy: { createdAt: "desc" },
-      include: {
-        user: {
-          select: { name: true, email: true, role: true },
-        },
-      },
-    });
-
-    return NextResponse.json({ users: safeUsers, logs });
-  } catch (err) {
-    console.error("Admin overview DB fallback:", err);
-    const nowIso = new Date().toISOString();
     return NextResponse.json({
-      users: [
-        {
-          id: session.userId,
-          name: session.name,
-          email: session.email,
-          role: "ADMIN",
-          targetLevel: "1400-1600 Master",
-          xp: 1600,
-          streak: 14,
-          isOnline: true,
-          lastLoginAt: nowIso,
-          lastLogoutAt: null,
-          lastActiveAt: nowIso,
-          currentTarget: "Admin Command Center",
-          hasPasswordHash: false,
-          hashPreview: "Google/OTP",
-          createdAt: nowIso,
-        },
-        {
-          id: "admin-2",
-          name: "Anasxon Inoyatov",
-          email: "anasxoninoyatov3@gmail.com",
-          role: "ADMIN",
-          targetLevel: "1400-1600 Master",
-          xp: 1200,
-          streak: 7,
-          isOnline: false,
-          lastLoginAt: null,
-          lastLogoutAt: null,
-          lastActiveAt: null,
-          currentTarget: "—",
-          hasPasswordHash: false,
-          hashPreview: "OAuth/OTP",
-          createdAt: nowIso,
-        },
-      ],
-      logs: [],
+      users: safeUsers,
+      logs,
+      lessons,
+      questions,
+      stats: {
+        totalUsers: users.length,
+        activeToday,
+        totalQuestions: questions.length,
+        answersToday,
+      },
     });
+  } catch (err) {
+    console.error("Admin overview error:", err);
+    return NextResponse.json(
+      { error: "Failed to load admin overview from database." },
+      { status: 500 }
+    );
   }
 }

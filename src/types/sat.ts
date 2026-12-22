@@ -46,6 +46,8 @@ export interface AdminUserRow {
   name: string;
   email: string;
   role: UserRole;
+  isBlocked: boolean;
+  authType: "PASSWORD" | "GOOGLE_OAUTH" | "GMAIL_OTP";
   targetLevel: string;
   xp: number;
   streak: number;
@@ -54,9 +56,14 @@ export interface AdminUserRow {
   lastLogoutAt: string | null;
   lastActiveAt: string | null;
   currentTarget: string | null;
-  hasPasswordHash: boolean;
-  hashPreview: string;
   createdAt: string;
+}
+
+export interface AdminStats {
+  totalUsers: number;
+  activeToday: number;
+  totalQuestions: number;
+  answersToday: number;
 }
 
 export interface ActivityLogRow {

@@ -13,6 +13,7 @@ model User {
   email         String        @unique
   passwordHash  String
   role          String        @default("STUDENT") // "STUDENT" | "ADMIN"
+  isBlocked     Boolean       @default(false)
   targetLevel   String        @default("1200-1400 Builder")
   xp            Int           @default(0)
   streak        Int           @default(1)
@@ -42,6 +43,7 @@ model Question {
   lessonId    String?
   lesson      Lesson?  @relation(fields: [lessonId], references: [id], onDelete: SetNull)
   section     String   // "MATH" | "READING"
+  topic       String   @default("General")
   difficulty  String   // "EASY" | "MEDIUM" | "HARD"
   passage     String?
   prompt      String

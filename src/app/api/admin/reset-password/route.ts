@@ -15,9 +15,31 @@ export async function POST(req: NextRequest) {
       newPassword?: string;
     };
 
-    if (!body.userId || !body.newPassword || body.newPassword.length < 6) {
+    if (!body.userId || !body.newPassword || body.newPassword.length < 8) {
       return NextResponse.json(
-        { error: "Valid userId and newPassword (6+ chars) are required." },
+        { error: "Valid userId and newPassword (8+ chars) are required." },
+        { status: 400 }
+      );
+    }
+
+    const target = await prisma.user.findUnique({
+      where: { id: body.userId },
+      select: { id: true, email: true, passwordHash: true },
+    });
+
+    if (!target) {
+      return NextResponse.json({ error: "User not found." }, { status: 404 });
+    }
+
+    if (
+      target.passwordHash === "GOOGLE_OAUTH" ||
+      target.passwordHash === "GMAIL_OTP"
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "This user signs in with Google/OTP only and does not use a password.",
+        },
         { status: 400 }
       );
     }
@@ -33,7 +55,7 @@ export async function POST(req: NextRequest) {
       data: {
         userId: updated.id,
         action: "PASSWORD_RESET",
-        detail: `Password reset by admin (${session.email})`,
+        detail: `One-time password reset by admin (${session.email})`,
       },
     });
 
