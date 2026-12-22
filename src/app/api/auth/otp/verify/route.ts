@@ -17,7 +17,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { payload } = await jwtVerify(body.otpToken, getJwtSecretKey());
+    let payload;
+    try {
+      ({ payload } = await jwtVerify(body.otpToken, getJwtSecretKey()));
+    } catch {
+      return NextResponse.json(
+        { error: "Verification code expired or invalid." },
+        { status: 401 }
+      );
+    }
     const email = String(payload.email || "").toLowerCase();
     const expectedCode = String(payload.code || "");
     const name = String(payload.name || email.split("@")[0]);
@@ -90,10 +98,11 @@ export async function POST(req: NextRequest) {
     });
 
     return res;
-  } catch {
+  } catch (err) {
+    console.error("OTP verify DB error:", err);
     return NextResponse.json(
-      { error: "Verification code expired or invalid." },
-      { status: 401 }
+      { error: "Database error. Please run prisma db push on your Neon database." },
+      { status: 500 }
     );
   }
 }
