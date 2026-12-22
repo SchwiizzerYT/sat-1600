@@ -10,15 +10,16 @@ export interface SessionPayload {
   role: "ADMIN" | "STUDENT";
 }
 
-function getSecretKey(): Uint8Array {
-  const secret = process.env.JWT_SECRET || "super-secret-sat-key-2027";
+export function getJwtSecretKey(): Uint8Array {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 16) {
+    throw new Error("JWT_SECRET environment variable is missing or too short.");
+  }
   return new TextEncoder().encode(secret);
 }
 
 export function isAdminEmail(email: string): boolean {
-  const raw =
-    process.env.ADMIN_EMAILS ||
-    "javalaradash@gmail.com,anasxoninoyatov3@gmail.com";
+  const raw = process.env.ADMIN_EMAILS || "";
   const list = raw
     .split(",")
     .map((e) => e.trim().toLowerCase())
@@ -31,14 +32,14 @@ export async function signSessionToken(payload: SessionPayload): Promise<string>
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(getSecretKey());
+    .sign(getJwtSecretKey());
 }
 
 export async function verifySessionToken(
   token: string
 ): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, getSecretKey());
+    const { payload } = await jwtVerify(token, getJwtSecretKey());
     if (
       typeof payload.userId === "string" &&
       typeof payload.email === "string" &&

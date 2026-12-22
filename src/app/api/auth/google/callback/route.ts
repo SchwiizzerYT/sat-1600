@@ -51,50 +51,41 @@ export async function GET(req: NextRequest) {
     const role: "ADMIN" | "STUDENT" = isAdminEmail(email) ? "ADMIN" : "STUDENT";
     const now = new Date();
 
-    let userId = `google-${email}`;
-    let userName = name;
+    const user = await prisma.user.upsert({
+      where: { email },
+      update: {
+        name,
+        role,
+        isOnline: true,
+        lastLoginAt: now,
+        lastActiveAt: now,
+        currentTarget: "Curriculum Path",
+      },
+      create: {
+        name,
+        email,
+        passwordHash: "GOOGLE_OAUTH",
+        role,
+        targetLevel: "1200-1400 Builder",
+        isOnline: true,
+        lastLoginAt: now,
+        lastActiveAt: now,
+        currentTarget: "Curriculum Path",
+      },
+    });
 
-    try {
-      const user = await prisma.user.upsert({
-        where: { email },
-        update: {
-          name,
-          role,
-          isOnline: true,
-          lastLoginAt: now,
-          lastActiveAt: now,
-          currentTarget: "Curriculum Path",
-        },
-        create: {
-          name,
-          email,
-          passwordHash: "GOOGLE_OAUTH",
-          role,
-          targetLevel: "1200-1400 Builder",
-          isOnline: true,
-          lastLoginAt: now,
-          lastActiveAt: now,
-          currentTarget: "Curriculum Path",
-        },
-      });
-      userId = user.id;
-      userName = user.name;
-
-      await prisma.activityLog.create({
-        data: {
-          userId: user.id,
-          action: "LOGIN",
-          detail: `Signed in with Google (${role})`,
-        },
-      });
-    } catch (dbErr) {
-      console.error("Google OAuth DB upsert skipped (read-only/unavailable):", dbErr);
-    }
+    await prisma.activityLog.create({
+      data: {
+        userId: user.id,
+        action: "LOGIN",
+        detail: `Signed in with Google (${role})`,
+      },
+    });
 
     const token = await signSessionToken({
-      userId,
-      email,
-      name: userName,
+      userId: user.id,
+      email: user.email,
+      name: user.name,
       role,
     });
 

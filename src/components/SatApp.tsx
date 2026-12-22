@@ -79,16 +79,17 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
       if (correct) {
         setUser((prev) => (prev ? { ...prev, xp: prev.xp + 25 } : prev));
       }
-      void sendHeartbeat({
-        currentTarget: `question:${questionId}`,
-        action: correct ? "ANSWER_CORRECT" : "ANSWER_WRONG",
-        detail: correct
-          ? `Solved ${questionId} (+25 XP)`
-          : `Attempted ${questionId}`,
-        xpDelta: correct ? 25 : 0,
+      if (!user) return;
+      void fetch("/api/practice/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          questionId,
+          selectedIdx: correct ? undefined : -1,
+        }),
       });
     },
-    [sendHeartbeat]
+    [user]
   );
 
   async function handleLogout() {

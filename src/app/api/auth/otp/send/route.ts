@@ -1,14 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { SignJWT } from "jose";
-
-function getSecretKey(): Uint8Array {
-  const secret = process.env.JWT_SECRET || "super-secret-sat-key-2027";
-  return new TextEncoder().encode(secret);
-}
+import { getJwtSecretKey } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
   try {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const rl = checkRateLimit(`otp:${ip}`, 5, 15 * 60 * 1000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: `Too many code requests. Try again in ${rl.retryAfterSec}s.` },
+        { status: 429 }
+      );
+    }
     const body = (await req.json()) as {
       email?: string;
       name?: string;
@@ -71,7 +76,7 @@ export async function POST(req: NextRequest) {
       .setProtectedHeader({ alg: "HS256" })
       .setIssuedAt()
       .setExpirationTime("10m")
-      .sign(getSecretKey());
+      .sign(getJwtSecretKey());
 
     return NextResponse.json({ ok: true, otpToken });
   } catch (error) {

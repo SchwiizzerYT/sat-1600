@@ -13,14 +13,9 @@ export async function POST(req: NextRequest) {
       currentTarget?: string;
       action?: string;
       detail?: string;
-      xpDelta?: number;
     };
 
     const now = new Date();
-    const xpIncrement =
-      typeof body.xpDelta === "number" && body.xpDelta > 0 && body.xpDelta <= 100
-        ? body.xpDelta
-        : 0;
 
     const updated = await prisma.user.update({
       where: { id: session.userId },
@@ -30,7 +25,6 @@ export async function POST(req: NextRequest) {
         ...(body.currentTarget !== undefined
           ? { currentTarget: body.currentTarget }
           : {}),
-        ...(xpIncrement > 0 ? { xp: { increment: xpIncrement } } : {}),
       },
       select: {
         id: true,
