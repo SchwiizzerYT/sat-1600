@@ -16,6 +16,9 @@ import {
   Play,
   User as UserIcon,
   Target,
+  CreditCard,
+  Menu,
+  X,
 } from "lucide-react";
 import type { LessonItem, QuestionItem, UserProfile } from "@/types/sat";
 import { useActivityTracker } from "@/hooks/useActivityTracker";
@@ -37,7 +40,7 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
   const [snowEnabled, setSnowEnabled] = useState(true);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "register">("login");
-  const [profileOpen, setProfileOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const [view, setView] = useState<"path" | "lesson" | "arena">("path");
   const [activeLesson, setActiveLesson] = useState<LessonItem | null>(null);
@@ -98,155 +101,212 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
     setUser(null);
   }
 
+  const navItemClass = (active = false) =>
+    `h-[48px] w-full rounded-[16px] px-3.5 flex items-center gap-3 text-sm font-extrabold transition-all ${
+      active
+        ? "bg-amber-50 border-2 border-[#FF9900] text-[#111827]"
+        : "text-stone-700 hover:bg-stone-100 border-2 border-transparent"
+    }`;
+
+  const renderSidebarItems = (onNavigate?: () => void) => (
+    <div className="flex flex-col gap-2">
+      <Link
+        href="/pricing"
+        onClick={onNavigate}
+        className={navItemClass(false)}
+      >
+        <CreditCard className="w-5 h-5 text-[#FF9900] shrink-0" />
+        <span>Pricing</span>
+      </Link>
+
+      <button
+        type="button"
+        onClick={() => setSnowEnabled((s) => !s)}
+        className={navItemClass(snowEnabled)}
+      >
+        <Snowflake className="w-5 h-5 text-[#FF9900] shrink-0" />
+        <span>{snowEnabled ? "Snow On" : "Snow Off"}</span>
+      </button>
+
+      {user?.targetLevel && (
+        <div className="h-[48px] w-full rounded-[16px] px-3.5 flex items-center gap-3 text-xs font-extrabold text-stone-600 bg-stone-50 border-2 border-[#E5E5E5]">
+          <Target className="w-5 h-5 text-[#FF9900] shrink-0" />
+          <span className="truncate">{user.targetLevel}</span>
+        </div>
+      )}
+
+      {user?.role === "ADMIN" && (
+        <Link
+          href="/admin"
+          onClick={onNavigate}
+          className={navItemClass(false)}
+        >
+          <ShieldCheck className="w-5 h-5 text-[#111827] shrink-0" />
+          <span>Admin</span>
+        </Link>
+      )}
+
+      <Link
+        href="/profile"
+        onClick={onNavigate}
+        className={navItemClass(false)}
+      >
+        <UserIcon className="w-5 h-5 text-[#FF9900] shrink-0" />
+        <span>Profile</span>
+      </Link>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#111827] relative">
       <SnowfallOverlay active={snowEnabled} />
 
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-stone-200">
+      {/* Logged-in Desktop Left Sidebar (1024px+) */}
+      {user && (
+        <aside className="hidden lg:flex fixed inset-y-0 left-0 w-[240px] bg-white border-r-2 border-[#E5E5E5] flex-col justify-between p-4 z-30">
+          <div className="space-y-6">
+            <div className="flex items-center gap-2.5 px-2">
+              <WinterMascot size={38} />
+              <span className="font-extrabold text-lg tracking-tight">
+                SAT 1600
+              </span>
+            </div>
+            {renderSidebarItems()}
+          </div>
+
+          <button
+            onClick={handleLogout}
+            className="h-[48px] w-full rounded-[16px] px-3.5 flex items-center gap-3 text-sm font-extrabold text-stone-600 hover:bg-rose-50 hover:text-rose-700 transition-all"
+          >
+            <LogOut className="w-5 h-5 shrink-0" />
+            <span>Sign Out</span>
+          </button>
+        </aside>
+      )}
+
+      {/* Logged-out Header OR Mobile/Tablet Top Bar (<1024px) */}
+      <header
+        className={`sticky top-0 z-30 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-stone-200 ${
+          user ? "lg:hidden" : ""
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <WinterMascot size={42} />
+            <WinterMascot size={40} />
             <div>
-              <div className="font-bold text-base tracking-tight flex items-center gap-1.5">
+              <div className="font-extrabold text-base tracking-tight flex items-center gap-1.5">
                 SAT 1600
-                <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
-                  Winter Edition
-                </span>
+                {!user && (
+                  <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                    Winter Edition
+                  </span>
+                )}
               </div>
-              <p className="text-xs text-stone-500 hidden sm:block">
-                Minimalist Precision • Tactile Mastery
-              </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Snowfall Toggle */}
-            <button
-              onClick={() => setSnowEnabled((s) => !s)}
-              className={`group inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
-                snowEnabled
-                  ? "bg-amber-50 border-amber-300 text-amber-900"
-                  : "bg-white border-stone-200 text-stone-600"
-              }`}
-              title="Toggle New Year Snowfall"
-            >
-              <Snowflake className="w-4 h-4 shrink-0" />
-              <span className="max-w-0 overflow-hidden group-hover:max-w-[80px] group-hover:ml-1.5 group-focus-visible:max-w-[80px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
-                {snowEnabled ? "Snow On" : "Snow Off"}
-              </span>
-            </button>
-
-            {user ? (
+            {!user ? (
               <>
-                <div
-                  title="Daily Streak"
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800"
-                >
-                  <Flame className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
-                  {user.streak}d
-                </div>
-                <div
-                  title="Total XP"
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827]"
-                >
-                  <Trophy className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  {user.xp} XP
-                </div>
-                {user.targetLevel && (
-                  <div
-                    title={`Target: ${user.targetLevel}`}
-                    className="group hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-stone-100 border border-stone-200 text-[11px] font-bold text-stone-700 cursor-default"
-                  >
-                    <Target className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                    <span className="max-w-0 overflow-hidden group-hover:max-w-[140px] group-hover:ml-1.5 transition-all duration-200 whitespace-nowrap">
-                      {user.targetLevel}
-                    </span>
-                  </div>
-                )}
-
-                {user.role === "ADMIN" && (
-                  <Link
-                    href="/admin"
-                    title="Admin Panel"
-                    className="group inline-flex items-center px-2.5 py-1.5 rounded-xl bg-[#111827] text-white text-xs font-bold hover:bg-stone-800 transition-all"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
-                    <span className="max-w-0 overflow-hidden group-hover:max-w-[80px] group-hover:ml-1.5 group-focus-visible:max-w-[80px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
-                      Admin
-                    </span>
-                  </Link>
-                )}
-
-                <div className="relative">
-                  <button
-                    onClick={() => setProfileOpen((p) => !p)}
-                    title={user.name}
-                    className="group inline-flex items-center px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827] hover:bg-stone-50 transition-all"
-                  >
-                    <UserIcon className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span className="max-w-0 overflow-hidden group-hover:max-w-[140px] group-hover:ml-1.5 group-focus-visible:max-w-[140px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
-                      {user.name}
-                    </span>
-                  </button>
-
-                  {profileOpen && (
-                    <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-stone-200 shadow-xl p-4 z-50 space-y-2.5 text-xs">
-                      <div className="font-bold text-sm text-[#111827]">
-                        {user.name}
-                      </div>
-                      <div className="text-stone-500 break-all">
-                        {user.email}
-                      </div>
-                      <div className="flex items-center gap-2 pt-1">
-                        <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">
-                          {user.role}
-                        </span>
-                        {user.targetLevel && (
-                          <span className="px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-semibold">
-                            {user.targetLevel}
-                          </span>
-                        )}
-                      </div>
-                      <div className="pt-2 border-t border-stone-100 flex justify-between text-stone-600 font-semibold">
-                        <span>XP: {user.xp}</span>
-                        <span>Streak: {user.streak}d</span>
-                      </div>
-                      <Link
-                        href="/profile"
-                        className="block w-full text-center py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#111827] font-bold text-xs transition"
-                      >
-                        Open Full Profile →
-                      </Link>
-                    </div>
-                  )}
-                </div>
-
                 <button
-                  onClick={handleLogout}
-                  title="Sign Out"
-                  className="group inline-flex items-center px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-stone-600 hover:text-rose-700 transition-all"
+                  onClick={() => setSnowEnabled((s) => !s)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                    snowEnabled
+                      ? "bg-amber-50 border-amber-300 text-amber-900"
+                      : "bg-white border-stone-200 text-stone-600"
+                  }`}
+                  title="Toggle New Year Snowfall"
                 >
-                  <LogOut className="w-4 h-4 shrink-0" />
-                  <span className="max-w-0 overflow-hidden group-hover:max-w-[80px] group-hover:ml-1.5 group-focus-visible:max-w-[80px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
-                    Sign Out
+                  <Snowflake className="w-4 h-4" />
+                  <span className="hidden sm:inline">
+                    {snowEnabled ? "Snow On" : "Snow Off"}
                   </span>
+                </button>
+                <button
+                  onClick={() => setAuthOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF9900] hover:bg-[#ffaa22] text-[#111827] text-xs font-extrabold shadow-[0_4px_0_#C76A00] active:translate-y-0.5 transition-all"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  Sign In / Register
                 </button>
               </>
             ) : (
-              <button
-                onClick={() => setAuthOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#111827] text-xs font-bold border-b-3 border-amber-700 active:border-b-0 active:translate-y-0.5 transition-all"
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                Sign In / Register
-              </button>
+              <>
+                <div className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-800">
+                  <Flame className="w-4 h-4 text-amber-500 fill-amber-500" />
+                  {user.streak}d
+                </div>
+                <div className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-extrabold text-[#111827]">
+                  <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                  {user.xp} XP
+                </div>
+                <button
+                  onClick={() => setDrawerOpen(true)}
+                  className="p-2 rounded-xl bg-white border border-stone-200 text-[#111827]"
+                  aria-label="Open menu"
+                >
+                  <Menu className="w-5 h-5" />
+                </button>
+              </>
             )}
           </div>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-8 space-y-8 relative z-10">
+      {/* Mobile Drawer (<1024px) */}
+      {user && drawerOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-black/40"
+            onClick={() => setDrawerOpen(false)}
+          />
+          <div className="relative w-[260px] max-w-[80vw] bg-white h-full p-4 flex flex-col justify-between z-10 border-r-2 border-[#E5E5E5]">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <WinterMascot size={34} />
+                  <span className="font-extrabold text-base">SAT 1600</span>
+                </div>
+                <button
+                  onClick={() => setDrawerOpen(false)}
+                  className="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100"
+                  aria-label="Close menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              {renderSidebarItems(() => setDrawerOpen(false))}
+            </div>
+
+            <button
+              onClick={() => {
+                setDrawerOpen(false);
+                void handleLogout();
+              }}
+              className="h-[48px] w-full rounded-[16px] px-3.5 flex items-center gap-3 text-sm font-extrabold text-stone-600 hover:bg-rose-50 hover:text-rose-700"
+            >
+              <LogOut className="w-5 h-5 shrink-0" />
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className={user ? "lg:pl-[240px]" : ""}>
+        <main className="max-w-6xl mx-auto px-4 py-8 space-y-8 relative z-10">
+          {/* Desktop Top-Right Stats Bar (Streak & XP) */}
+          {user && (
+            <div className="hidden lg:flex justify-end items-center gap-2.5">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-200 text-xs font-extrabold text-amber-800">
+                <Flame className="w-4 h-4 text-amber-500 fill-amber-500" />
+                {user.streak}d Streak
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border-2 border-[#E5E5E5] text-xs font-extrabold text-[#111827]">
+                <Trophy className="w-4 h-4 text-[#FF9900]" />
+                {user.xp} XP
+              </div>
+            </div>
+          )}
         {/* Unauthenticated Landing Page */}
         {!user && view === "path" ? (
           <LandingView
@@ -433,6 +493,7 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
           </>
         )}
       </main>
+      </div>
 
       <AuthModal
         open={authOpen}
