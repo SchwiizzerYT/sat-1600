@@ -1,0 +1,477 @@
+[
+  {
+    "id": "math-alg-01",
+    "title": "Solving Linear Equations",
+    "section": "MATH",
+    "domain": "Algebra",
+    "topic": "Linear Equations",
+    "order": 1,
+    "description": "Solve one-variable linear equations quickly, including fractions, parentheses, and special cases.",
+    "slides": [
+      {
+        "title": "1. Isolate the Variable Step by Step",
+        "content": "Always clear parentheses first, combine like terms on each side, move variables to one side, and constants to the other.",
+        "formula": "ax + b = c \\implies x = \\frac{c - b}{a}",
+        "tip": "If an equation has fractions, multiply EVERY term on both sides by the least common denominator first."
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "Solve $4(x - 2) = 2x + 10$. Distribute to get $4x - 8 = 2x + 10$. Subtract $2x$: $2x - 8 = 10$. Add $8$: $2x = 18$, so $x = 9$.",
+        "example": "Check: $4(9 - 2) = 28$ and $2(9) + 10 = 28$. Both sides match!",
+        "tip": "Plug your answer back in for 2 seconds to guarantee zero sign errors."
+      },
+      {
+        "title": "3. Watch What the Question Asks",
+        "content": "On the Digital SAT, questions often ask for an expression like $3x - 1$ or $2x$ instead of $x$ alone.",
+        "tip": "Circle the exact expression at the end of the prompt before picking your choice."
+      }
+    ],
+    "questions": [
+      {
+        "id": "math-alg-01-q1",
+        "difficulty": "EASY",
+        "prompt": "If $5x + 3 = 28$, what is the value of $x$?",
+        "options": ["$4$", "$5$", "$6$", "$7$"],
+        "correctIdx": 1,
+        "explanation": "Subtract $3$ from both sides: $5x = 25$. Divide by $5$: $x = 5$."
+      },
+      {
+        "id": "math-alg-01-q2",
+        "difficulty": "EASY",
+        "prompt": "If $3(x - 4) = 15$, what is the value of $x$?",
+        "options": ["$5$", "$7$", "$9$", "$11$"],
+        "correctIdx": 2,
+        "explanation": "Divide both sides by $3$: $x - 4 = 5$. Add $4$: $x = 9$."
+      },
+      {
+        "id": "math-alg-01-q3",
+        "difficulty": "EASY",
+        "prompt": "If $2x + 7 = 19$, what is the value of $4x$?",
+        "options": ["$12$", "$18$", "$24$", "$38$"],
+        "correctIdx": 2,
+        "explanation": "Subtract $7$: $2x = 12$. Multiply both sides by $2$ to get $4x = 24$."
+      },
+      {
+        "id": "math-alg-01-q4",
+        "difficulty": "MEDIUM",
+        "prompt": "If $7x - 9 = 3x + 15$, what is the value of $x$?",
+        "options": ["$3$", "$4$", "$6$", "$8$"],
+        "correctIdx": 2,
+        "explanation": "Subtract $3x$: $4x - 9 = 15$. Add $9$: $4x = 24$. Divide by $4$: $x = 6$."
+      },
+      {
+        "id": "math-alg-01-q5",
+        "difficulty": "MEDIUM",
+        "prompt": "If $\\frac{x}{3} + 4 = 9$, what is the value of $x$?",
+        "options": ["$5$", "$12$", "$15$", "$27$"],
+        "correctIdx": 2,
+        "explanation": "Subtract $4$: $\\frac{x}{3} = 5$. Multiply by $3$: $x = 15$."
+      },
+      {
+        "id": "math-alg-01-q6",
+        "difficulty": "MEDIUM",
+        "prompt": "If $2(3x + 1) = 4(x + 3)$, what is the value of $x$?",
+        "options": ["$3$", "$4$", "$5$", "$6$"],
+        "correctIdx": 2,
+        "explanation": "Expand: $6x + 2 = 4x + 12$. Subtract $4x$ and $2$: $2x = 10 \\implies x = 5$."
+      },
+      {
+        "id": "math-alg-01-q7",
+        "difficulty": "HARD",
+        "prompt": "If $\\frac{2x - 1}{5} = \\frac{x + 4}{3}$, what is the value of $x$?",
+        "options": ["$17$", "$19$", "$21$", "$23$"],
+        "correctIdx": 3,
+        "explanation": "Cross-multiply: $3(2x - 1) = 5(x + 4) \\implies 6x - 3 = 5x + 20 \\implies x = 23$."
+      },
+      {
+        "id": "math-alg-01-q8",
+        "difficulty": "HARD",
+        "prompt": "For what value of $k$ does $k(x + 2) = 4x + 8$ have infinitely many solutions?",
+        "options": ["$2$", "$4$", "$6$", "$8$"],
+        "correctIdx": 1,
+        "explanation": "Expand left side: $kx + 2k = 4x + 8$. Matching coefficients gives $k = 4$ (and $2(4) = 8$)."
+      }
+    ]
+  },
+  {
+    "id": "math-alg-02",
+    "title": "Slope & Linear Graphs",
+    "section": "MATH",
+    "domain": "Algebra",
+    "topic": "Linear Graphs",
+    "order": 2,
+    "description": "Interpret slope, y-intercept, parallel lines, and perpendicular lines in the xy-plane.",
+    "slides": [
+      {
+        "title": "1. Slope Formula & Intercept Form",
+        "content": "Slope measures rise over run between any two points on a line. In $y = mx + b$, $m$ is the slope and $(0, b)$ is the $y$-intercept.",
+        "formula": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+        "tip": "Always subtract coordinates in the exact same order in numerator and denominator."
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "Find the slope through $(2, 5)$ and $(6, 13)$.",
+        "example": "$m = \\frac{13 - 5}{6 - 2} = \\frac{8}{4} = 2$.",
+        "tip": "Positive slopes rise left to right; negative slopes fall left to right."
+      },
+      {
+        "title": "3. Parallel & Perpendicular",
+        "content": "Parallel lines share identical slopes ($m_1 = m_2$). Perpendicular lines have negative reciprocal slopes ($m_1 \\cdot m_2 = -1$).",
+        "tip": "Flip the fraction AND change the sign to get a perpendicular slope."
+      }
+    ],
+    "questions": [
+      {
+        "id": "math-alg-02-q1",
+        "difficulty": "EASY",
+        "prompt": "What is the slope of the line $y = -4x + 9$?",
+        "options": ["$-9$", "$-4$", "$4$", "$9$"],
+        "correctIdx": 1,
+        "explanation": "In $y = mx + b$, the coefficient of $x$ is the slope: $m = -4$."
+      },
+      {
+        "id": "math-alg-02-q2",
+        "difficulty": "EASY",
+        "prompt": "What is the $y$-intercept of the line $y = 3x - 7$?",
+        "options": ["$(0, -7)$", "$(0, 3)$", "$(-7, 0)$", "$(0, 7)$"],
+        "correctIdx": 0,
+        "explanation": "Set $x = 0$: $y = -7$, so the $y$-intercept is $(0, -7)$."
+      },
+      {
+        "id": "math-alg-02-q3",
+        "difficulty": "EASY",
+        "prompt": "What is the slope of the line passing through $(1, 2)$ and $(4, 11)$?",
+        "options": ["$2$", "$3$", "$4$", "$9$"],
+        "correctIdx": 1,
+        "explanation": "$m = \\frac{11 - 2}{4 - 1} = \\frac{9}{3} = 3$."
+      },
+      {
+        "id": "math-alg-02-q4",
+        "difficulty": "MEDIUM",
+        "prompt": "Which slope is parallel to the line $2x + 5y = 10$?",
+        "options": ["$-\\frac{2}{5}$", "$\\frac{2}{5}$", "$\\frac{5}{2}$", "$-\\frac{5}{2}$"],
+        "correctIdx": 0,
+        "explanation": "Rewrite: $5y = -2x + 10 \\implies y = -\\frac{2}{5}x + 2$. Parallel slope is $-\\frac{2}{5}$."
+      },
+      {
+        "id": "math-alg-02-q5",
+        "difficulty": "MEDIUM",
+        "prompt": "A line has slope $\\frac{3}{4}$. What is the slope of a line perpendicular to it?",
+        "options": ["$-\\frac{3}{4}$", "$\\frac{4}{3}$", "$-\\frac{4}{3}$", "$\\frac{3}{4}$"],
+        "correctIdx": 2,
+        "explanation": "The negative reciprocal of $\\frac{3}{4}$ is $-\\frac{4}{3}$."
+      },
+      {
+        "id": "math-alg-02-q6",
+        "difficulty": "MEDIUM",
+        "prompt": "What is the $x$-intercept of the line $3x - 2y = 12$?",
+        "options": ["$(0, -6)$", "$(4, 0)$", "$(6, 0)$", "$(-4, 0)$"],
+        "correctIdx": 1,
+        "explanation": "At the $x$-intercept, $y = 0$: $3x = 12 \\implies x = 4$, giving $(4, 0)$."
+      },
+      {
+        "id": "math-alg-02-q7",
+        "difficulty": "HARD",
+        "prompt": "Line $p$ passes through $(2, 1)$ and $(5, 7)$. What is its $y$-intercept?",
+        "options": ["$(0, -3)$", "$(0, -2)$", "$(0, 1)$", "$(0, 3)$"],
+        "correctIdx": 0,
+        "explanation": "Slope $m = \\frac{7-1}{5-2} = 2$. Using $1 = 2(2) + b \\implies b = -3$, so $(0, -3)$."
+      },
+      {
+        "id": "math-alg-02-q8",
+        "difficulty": "HARD",
+        "prompt": "If line $L$ is perpendicular to $y = -\\frac{1}{3}x + 2$ and passes through $(0, 5)$, what is the equation of line $L$?",
+        "options": ["$y = 3x + 5$", "$y = -3x + 5$", "$y = \\frac{1}{3}x + 5$", "$y = 3x - 5$"],
+        "correctIdx": 0,
+        "explanation": "Perpendicular slope to $-\\frac{1}{3}$ is $3$. With $y$-intercept $5$, $y = 3x + 5$."
+      }
+    ]
+  },
+  {
+    "id": "math-alg-03",
+    "title": "Linear Inequalities",
+    "section": "MATH",
+    "domain": "Algebra",
+    "topic": "Inequalities",
+    "order": 3,
+    "description": "Solve and interpret one-variable linear inequalities and real-world constraints.",
+    "slides": [
+      {
+        "title": "1. The Golden Rule of Inequalities",
+        "content": "Solve inequalities just like equations—with one critical exception: whenever you multiply or divide by a negative number, FLIP the inequality sign.",
+        "formula": "-2x > 6 \\implies x < -3",
+        "tip": "Forgetting to flip the sign is the #1 mistake on SAT inequality problems."
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "Solve $5 - 3x \\le 14$. Subtract $5$: $-3x \\le 9$. Divide by $-3$ and flip: $x \\ge -3$.",
+        "example": "Check $x = 0$: $5 - 0 = 5 \\le 14$ (true!).",
+        "tip": "Test an easy number like $0$ to confirm your inequality points the right way."
+      },
+      {
+        "title": "3. Translating Word Problems",
+        "content": "'At least' means $\\ge$. 'At most' or 'no more than' means $\\le$. 'Fewer than' means $<$.",
+        "tip": "Match budget limits with $\\le$ so total cost stays within the limit."
+      }
+    ],
+    "questions": [
+      {
+        "id": "math-alg-03-q1",
+        "difficulty": "EASY",
+        "prompt": "Which inequality is equivalent to $x + 6 > 10$?",
+        "options": ["$x > 4$", "$x < 4$", "$x > 16$", "$x < 16$"],
+        "correctIdx": 0,
+        "explanation": "Subtract $6$ from both sides: $x > 4$."
+      },
+      {
+        "id": "math-alg-03-q2",
+        "difficulty": "EASY",
+        "prompt": "If $3x \\le 21$, what is the greatest possible value of $x$?",
+        "options": ["$6$", "$7$", "$8$", "$21$"],
+        "correctIdx": 1,
+        "explanation": "Divide by $3$: $x \\le 7$, so the greatest value is $7$."
+      },
+      {
+        "id": "math-alg-03-q3",
+        "difficulty": "EASY",
+        "prompt": "Solve $-2x < 10$.",
+        "options": ["$x < -5$", "$x > -5$", "$x < 5$", "$x > 5$"],
+        "correctIdx": 1,
+        "explanation": "Divide by $-2$ and flip the sign: $x > -5$."
+      },
+      {
+        "id": "math-alg-03-q4",
+        "difficulty": "MEDIUM",
+        "prompt": "If $4x - 5 \\ge 11$, which value of $x$ is a solution?",
+        "options": ["$2$", "$3$", "$4$", "$0$"],
+        "correctIdx": 2,
+        "explanation": "Add $5$: $4x \\ge 16 \\implies x \\ge 4$. Only $4$ satisfies this."
+      },
+      {
+        "id": "math-alg-03-q5",
+        "difficulty": "MEDIUM",
+        "prompt": "Solve $9 - 2x \\ge 3$.",
+        "options": ["$x \\le 3$", "$x \\ge 3$", "$x \\le -3$", "$x \\ge -3$"],
+        "correctIdx": 0,
+        "explanation": "Subtract $9$: $-2x \\ge -6$. Divide by $-2$ and flip: $x \\le 3$."
+      },
+      {
+        "id": "math-alg-03-q6",
+        "difficulty": "MEDIUM",
+        "prompt": "Maya has \\$50 to buy notebooks that cost \\$6 each and one pen for \\$8. What is the maximum number of notebooks she can buy?",
+        "options": ["$6$", "$7$", "$8$", "$9$"],
+        "correctIdx": 1,
+        "explanation": "$6n + 8 \\le 50 \\implies 6n \\le 42 \\implies n \\le 7$. Maximum is $7$ notebooks."
+      },
+      {
+        "id": "math-alg-03-q7",
+        "difficulty": "HARD",
+        "prompt": "How many integer values of $x$ satisfy $-4 < 2x \\le 6$?",
+        "options": ["$3$", "$4$", "$5$", "$6$"],
+        "correctIdx": 2,
+        "explanation": "Divide by $2$: $-2 < x \\le 3$. Integers are $-1, 0, 1, 2, 3$ — that is $5$ values."
+      },
+      {
+        "id": "math-alg-03-q8",
+        "difficulty": "HARD",
+        "prompt": "If $5(x - 2) < 3x + 4$, what is the greatest integer value of $x$?",
+        "options": ["$5$", "$6$", "$7$", "$8$"],
+        "correctIdx": 1,
+        "explanation": "$5x - 10 < 3x + 4 \\implies 2x < 14 \\implies x < 7$. The greatest integer is $6$."
+      }
+    ]
+  },
+  {
+    "id": "math-alg-04",
+    "title": "Systems of Linear Equations",
+    "section": "MATH",
+    "domain": "Algebra",
+    "topic": "Systems",
+    "order": 4,
+    "description": "Solve 2-variable linear systems by elimination, substitution, and ratio shortcuts.",
+    "slides": [
+      {
+        "title": "1. Elimination vs. Substitution",
+        "content": "Use substitution when one variable is already isolated ($y = 2x + 1$). Use elimination when both equations are lined up in standard form ($Ax + By = C$).",
+        "tip": "Sometimes adding or subtracting both equations gives $x + y$ immediately without solving for each variable!"
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "Solve $x + y = 10$ and $x - y = 4$. Add both equations: $2x = 14 \\implies x = 7$. Then $y = 3$.",
+        "example": "Solution: $(7, 3)$.",
+        "tip": "Always double-check your pair in BOTH original equations."
+      },
+      {
+        "title": "3. No Solution vs. Infinite Solutions",
+        "content": "A system has no solution when the $x$- and $y$-coefficients have the same ratio, but the constants do not.",
+        "formula": "\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}",
+        "tip": "Match the slopes first, then make sure the intercepts differ."
+      }
+    ],
+    "questions": [
+      {
+        "id": "math-alg-04-q1",
+        "difficulty": "EASY",
+        "prompt": "If $x + y = 12$ and $x - y = 2$, what is the value of $x$?",
+        "options": ["$5$", "$6$", "$7$", "$8$"],
+        "correctIdx": 2,
+        "explanation": "Add the two equations: $2x = 14 \\implies x = 7$."
+      },
+      {
+        "id": "math-alg-04-q2",
+        "difficulty": "EASY",
+        "prompt": "If $y = 3x$ and $x + y = 16$, what is the value of $x$?",
+        "options": ["$3$", "$4$", "$5$", "$6$"],
+        "correctIdx": 1,
+        "explanation": "Substitute $y = 3x$: $x + 3x = 16 \\implies 4x = 16 \\implies x = 4$."
+      },
+      {
+        "id": "math-alg-04-q3",
+        "difficulty": "EASY",
+        "prompt": "If $2x + y = 11$ and $y = 3$, what is the value of $x$?",
+        "options": ["$3$", "$4$", "$5$", "$7$"],
+        "correctIdx": 1,
+        "explanation": "$2x + 3 = 11 \\implies 2x = 8 \\implies x = 4$."
+      },
+      {
+        "id": "math-alg-04-q4",
+        "difficulty": "MEDIUM",
+        "prompt": "If $3x + 2y = 19$ and $x + 2y = 9$, what is the value of $x$?",
+        "options": ["$3$", "$4$", "$5$", "$6$"],
+        "correctIdx": 2,
+        "explanation": "Subtract the second equation from the first: $2x = 10 \\implies x = 5$."
+      },
+      {
+        "id": "math-alg-04-q5",
+        "difficulty": "MEDIUM",
+        "prompt": "If $2x + 3y = 14$ and $x - y = 2$, what is the value of $x + y$?",
+        "options": ["$4$", "$6$", "$8$", "$10$"],
+        "correctIdx": 1,
+        "explanation": "From $x = y + 2$, substitute: $2(y+2) + 3y = 14 \\implies 5y = 10 \\implies y = 2, x = 4$. Thus $x + y = 6$."
+      },
+      {
+        "id": "math-alg-04-q6",
+        "difficulty": "MEDIUM",
+        "prompt": "For what value of $k$ does $kx + 2y = 7$ and $6x + 4y = 10$ have no solution?",
+        "options": ["$2$", "$3$", "$4$", "$6$"],
+        "correctIdx": 1,
+        "explanation": "Set $\\frac{k}{6} = \\frac{2}{4} = \\frac{1}{2} \\implies k = 3$."
+      },
+      {
+        "id": "math-alg-04-q7",
+        "difficulty": "HARD",
+        "prompt": "If $4x + y = 17$ and $x + 4y = 13$, what is the value of $x + y$?",
+        "options": ["$5$", "$6$", "$7$", "$8$"],
+        "correctIdx": 1,
+        "explanation": "Add both equations: $5x + 5y = 30$. Divide by $5$: $x + y = 6$."
+      },
+      {
+        "id": "math-alg-04-q8",
+        "difficulty": "HARD",
+        "prompt": "How many solutions does the system $2x - y = 4$ and $4x - 2y = 8$ have?",
+        "options": ["Zero", "Exactly one", "Exactly two", "Infinitely many"],
+        "correctIdx": 3,
+        "explanation": "The second equation is exactly twice the first, so both represent the same line: infinitely many solutions."
+      }
+    ]
+  },
+  {
+    "id": "math-alg-05",
+    "title": "Linear Functions & Notation",
+    "section": "MATH",
+    "domain": "Algebra",
+    "topic": "Functions",
+    "order": 5,
+    "description": "Evaluate function notation f(x), find inputs from outputs, and interpret real-world models.",
+    "slides": [
+      {
+        "title": "1. Reading Function Notation",
+        "content": "$f(x)$ simply means the output ($y$) when the input is $x$. For example, $f(3) = 10$ means the point $(3, 10)$ lies on the graph.",
+        "formula": "f(x) = mx + b",
+        "tip": "Replace every $x$ inside the formula with whatever is inside the parentheses."
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "If $f(x) = 3x - 4$, find $f(5)$.",
+        "example": "$f(5) = 3(5) - 4 = 15 - 4 = 11$.",
+        "tip": "When solving $f(x) = 11$, set the entire formula equal to $11$ instead of plugging $11$ in for $x$."
+      },
+      {
+        "title": "3. Interpreting Models",
+        "content": "In $C(h) = 45h + 60$, $45$ is the hourly rate and $60$ is the flat starting fee when $h = 0$.",
+        "tip": "Match the units of the slope to 'output per input' (e.g. dollars per hour)."
+      }
+    ],
+    "questions": [
+      {
+        "id": "math-alg-05-q1",
+        "difficulty": "EASY",
+        "prompt": "If $f(x) = 2x + 7$, what is $f(4)$?",
+        "options": ["$11$", "$13$", "$15$", "$18$"],
+        "correctIdx": 2,
+        "explanation": "$f(4) = 2(4) + 7 = 8 + 7 = 15$."
+      },
+      {
+        "id": "math-alg-05-q2",
+        "difficulty": "EASY",
+        "prompt": "If $g(x) = 5x - 3$, what is $g(0)$?",
+        "options": ["$-3$", "$0$", "$2$", "$5$"],
+        "correctIdx": 0,
+        "explanation": "$g(0) = 5(0) - 3 = -3$."
+      },
+      {
+        "id": "math-alg-05-q3",
+        "difficulty": "EASY",
+        "prompt": "If $f(x) = 4x - 2$ and $f(a) = 14$, what is the value of $a$?",
+        "options": ["$3$", "$4$", "$5$", "$6$"],
+        "correctIdx": 1,
+        "explanation": "$4a - 2 = 14 \\implies 4a = 16 \\implies a = 4$."
+      },
+      {
+        "id": "math-alg-05-q4",
+        "difficulty": "MEDIUM",
+        "prompt": "A plumber charges $C(h) = 50h + 40$ dollars for a job lasting $h$ hours. What does the number $40$ represent?",
+        "options": [
+          "The hourly rate",
+          "The fixed base fee before any hours are worked",
+          "The total number of hours worked",
+          "The discount per hour"
+        ],
+        "correctIdx": 1,
+        "explanation": "When $h = 0$, $C(0) = 40$, which is the fixed starting fee."
+      },
+      {
+        "id": "math-alg-05-q5",
+        "difficulty": "MEDIUM",
+        "prompt": "If $f(x) = 3x + 1$ and $g(x) = 2x - 5$, what is $f(2) + g(4)$?",
+        "options": ["$8$", "$10$", "$12$", "$14$"],
+        "correctIdx": 1,
+        "explanation": "$f(2) = 7$ and $g(4) = 3$. Sum: $7 + 3 = 10$."
+      },
+      {
+        "id": "math-alg-05-q6",
+        "difficulty": "MEDIUM",
+        "prompt": "A linear function satisfies $f(0) = 4$ and $f(3) = 13$. What is $f(5)$?",
+        "options": ["$15$", "$17$", "$19$", "$21$"],
+        "correctIdx": 2,
+        "explanation": "Slope $m = \\frac{13 - 4}{3 - 0} = 3$, so $f(x) = 3x + 4$. Thus $f(5) = 15 + 4 = 19$."
+      },
+      {
+        "id": "math-alg-05-q7",
+        "difficulty": "HARD",
+        "prompt": "If $f(x) = 2x - 1$, what is $f(f(3))$?",
+        "options": ["$7$", "$8$", "$9$", "$11$"],
+        "correctIdx": 2,
+        "explanation": "First $f(3) = 2(3) - 1 = 5$. Then $f(5) = 2(5) - 1 = 9$."
+      },
+      {
+        "id": "math-alg-05-q8",
+        "difficulty": "HARD",
+        "prompt": "If $f(x) = ax + b$, $f(2) = 9$, and $f(5) = 21$, what is the value of $b$?",
+        "options": ["$0$", "$1$", "$2$", "$4$"],
+        "correctIdx": 1,
+        "explanation": "$a = \\frac{21 - 9}{5 - 2} = 4$. Plugging in $(2, 9)$: $4(2) + b = 9 \\implies b = 1$."
+      }
+    ]
+  }
+]

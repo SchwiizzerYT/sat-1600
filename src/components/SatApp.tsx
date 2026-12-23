@@ -16,7 +16,6 @@ import {
   Play,
   User as UserIcon,
   Target,
-  CreditCard,
   Menu,
   X,
 } from "lucide-react";
@@ -110,15 +109,6 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
 
   const renderSidebarItems = (onNavigate?: () => void) => (
     <div className="flex flex-col gap-2">
-      <Link
-        href="/pricing"
-        onClick={onNavigate}
-        className={navItemClass(false)}
-      >
-        <CreditCard className="w-5 h-5 text-[#FF9900] shrink-0" />
-        <span>Pricing</span>
-      </Link>
-
       <button
         type="button"
         onClick={() => setSnowEnabled((s) => !s)}

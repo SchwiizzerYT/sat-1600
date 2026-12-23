@@ -1,0 +1,702 @@
+[
+  {
+    "id": "rw-info-01",
+    "title": "Identifying Central Ideas",
+    "section": "READING",
+    "domain": "Information and Ideas",
+    "topic": "Central Ideas",
+    "order": 1,
+    "description": "Distinguish the main claim of a short passage from supporting details and extreme traps.",
+    "slides": [
+      {
+        "title": "1. What Is a Central Idea?",
+        "content": "Every Digital SAT reading passage revolves around one overarching point. Supporting examples, dates, and names exist only to illustrate that point.",
+        "tip": "Ignore minor details when predicting the main idea—ask yourself what one sentence summarizes the entire paragraph."
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "Suppose a passage explains that urban tree canopies lower summer street temperatures by up to 4°C, which reduces air-conditioning demand and helps vulnerable residents during heatwaves.",
+        "example": "Central idea: Planting urban trees meaningfully cools cities and reduces heat-related strain.",
+        "tip": "Avoid answer choices that use extreme words like 'always,' 'never,' or 'eliminates all' unless the passage states them."
+      },
+      {
+        "title": "3. Eliminate the 3 Common Traps",
+        "content": "Wrong choices are usually too narrow (focusing on one detail), too broad (claiming more than the text proves), or out of scope (bringing in outside assumptions).",
+        "tip": "The correct answer is true of the whole passage and introduces zero unstated facts."
+      }
+    ],
+    "questions": [
+      {
+        "id": "rw-info-01-q1",
+        "difficulty": "EASY",
+        "passage": "When astronomers first mapped the distribution of small icy bodies beyond Neptune, they expected them to orbit evenly in all directions. Instead, telescope surveys revealed a flattened belt concentrated near the plane of the planets.",
+        "prompt": "Which choice best states the main idea of the text?",
+        "options": [
+          "Telescope surveys showed that icy bodies beyond Neptune form a flattened belt rather than an even sphere.",
+          "Neptune is the only planet surrounded by icy debris.",
+          "Astronomers can no longer observe objects beyond Neptune.",
+          "Every planet in the solar system has an identical ring system."
+        ],
+        "correctIdx": 0,
+        "explanation": "The passage contrasts astronomers' expectation of an even distribution with the actual discovery of a flattened belt."
+      },
+      {
+        "id": "rw-info-01-q2",
+        "difficulty": "EASY",
+        "passage": "Public libraries have expanded far beyond lending printed books. Today, many branches provide free high-speed internet, resume workshops, and quiet workspaces that support local job seekers and students.",
+        "prompt": "Which choice best states the central idea of the passage?",
+        "options": [
+          "Printed books are no longer available in public libraries.",
+          "Modern public libraries serve as multifunctional community resource centers.",
+          "Students prefer working in libraries rather than at home.",
+          "High-speed internet is expensive in most cities."
+        ],
+        "correctIdx": 1,
+        "explanation": "The text highlights how libraries now offer internet, workshops, and workspaces in addition to books."
+      },
+      {
+        "id": "rw-info-01-q3",
+        "difficulty": "MEDIUM",
+        "passage": "Historically, cartographers drew North at the top of maps largely out of convention rather than scientific necessity. Because Earth floats in space without an absolute up or down, maps oriented with South at the top are equally accurate geometrically.",
+        "prompt": "What is the main point of the text?",
+        "options": [
+          "Placing North at the top of a map is a custom rather than a scientific requirement.",
+          "Maps oriented with South at the top are easier for sailors to read.",
+          "Early cartographers lacked the tools to measure latitude.",
+          "Modern GPS devices no longer use compass directions."
+        ],
+        "correctIdx": 0,
+        "explanation": "The passage explains that North-up orientation is a convention, not a geometric necessity."
+      },
+      {
+        "id": "rw-info-01-q4",
+        "difficulty": "MEDIUM",
+        "passage": "Although electric ferries emit no exhaust while crossing harbors, their total environmental benefit depends heavily on how the electricity used to charge their batteries is generated. Regions powered primarily by renewables achieve far larger emission cuts than those relying on coal.",
+        "prompt": "Which choice best captures the main idea of the text?",
+        "options": [
+          "Electric ferries should be banned in regions that use coal.",
+          "Battery manufacturing produces more pollution than diesel engines.",
+          "The climate impact of electric ferries varies according to the local energy grid.",
+          "Harbor crossings are too short for diesel engines to operate efficiently."
+        ],
+        "correctIdx": 2,
+        "explanation": "The text focuses on how an electric ferry's overall benefit depends on whether its electricity comes from renewables or coal."
+      },
+      {
+        "id": "rw-info-01-q5",
+        "difficulty": "MEDIUM",
+        "passage": "Biologists studying desert beetles noticed that grooves on the insects' backs collect tiny droplets from morning fog. By mimicking this microscopic texture on plastic sheeting, engineers have designed passive nets that harvest drinking water in arid towns without electricity.",
+        "prompt": "Which choice best states the central idea of the passage?",
+        "options": [
+          "Desert beetles can survive without drinking water for several years.",
+          "Natural fog-collecting structures on beetles inspired electricity-free water-harvesting technology.",
+          "Plastic sheeting is more durable than metal pipes in desert climates.",
+          "Morning fog only occurs along coastal deserts."
+        ],
+        "correctIdx": 1,
+        "explanation": "The passage traces how observing a beetle's fog-collecting grooves led engineers to create passive water nets."
+      },
+      {
+        "id": "rw-info-01-q6",
+        "difficulty": "HARD",
+        "passage": "Critics often assume that shorter working weeks automatically reduce a company's output. However, a year-long pilot across thirty software firms found that trimming meetings and automating routine reports allowed teams to maintain identical project delivery rates in four days instead of five.",
+        "prompt": "Which choice best states the main idea of the text?",
+        "options": [
+          "Software firms are the only businesses able to automate routine reports.",
+          "Streamlining workflows can enable shorter workweeks without lowering output.",
+          "Employees prefer fewer meetings over higher salaries.",
+          "Four-day workweeks always increase corporate revenue."
+        ],
+        "correctIdx": 1,
+        "explanation": "The text shows that cutting meetings and automating tasks let teams sustain the same output in fewer days."
+      },
+      {
+        "id": "rw-info-01-q7",
+        "difficulty": "HARD",
+        "passage": "While folklore portrays the medieval Silk Road as a single continuous highway, historians emphasize that it was actually a shifting web of regional trails. Most merchants traveled only short segments, passing goods to local intermediaries rather than trekking the entire continent.",
+        "prompt": "Which choice best expresses the central claim of the passage?",
+        "options": [
+          "Medieval trade across Eurasia operated through interconnected local routes rather than one unified road.",
+          "Silk was rarely transported outside its region of origin.",
+          "Merchants avoided traveling with intermediaries to protect their profits.",
+          "Modern highways follow the exact paths of medieval trails."
+        ],
+        "correctIdx": 0,
+        "explanation": "Historians contrast the myth of a single highway with the reality of connected regional trails and local traders."
+      },
+      {
+        "id": "rw-info-01-q8",
+        "difficulty": "HARD",
+        "passage": "Neuroscientists studying sleep argue that forgetting minor daily details is not a flaw in memory. Instead, selectively pruning weak neural connections frees cognitive capacity so the brain can retain broader patterns and solve novel problems more effectively.",
+        "prompt": "Which choice best states the main idea of the text?",
+        "options": [
+          "Forgetting insignificant details actively supports efficient thinking and long-term learning.",
+          "Sleep deprivation permanently erases important childhood memories.",
+          "The human brain has an unlimited ability to store every detail it encounters.",
+          "Novel problem solving requires memorizing large lists of facts."
+        ],
+        "correctIdx": 0,
+        "explanation": "The passage reframes forgetting as a helpful mechanism that clears space for stronger patterns and problem solving."
+      }
+    ]
+  },
+  {
+    "id": "rw-info-02",
+    "title": "Locating Explicit Details",
+    "section": "READING",
+    "domain": "Information and Ideas",
+    "topic": "Supporting Details",
+    "order": 2,
+    "description": "Pinpoint exact facts stated in a passage without falling for near-miss paraphrases.",
+    "slides": [
+      {
+        "title": "1. Stay Strictly Inside the Text",
+        "content": "Detail questions ask what the passage directly states. Every correct answer has a clear word-for-word or direct paraphrase match in the paragraph.",
+        "tip": "Put your finger on the exact sentence that answers the question before reading the options."
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "Text: 'Although the botanical garden opens daily at 8:00 a.m., the glass conservatory welcomes visitors only after 10:00 a.m.' Question: When can visitors enter the conservatory?",
+        "example": "Correct detail: At or after 10:00 a.m. (8:00 a.m. is a trap tied to the garden as a whole.)",
+        "tip": "Watch for swapped subjects—test writers love pairing a true number with the wrong noun."
+      },
+      {
+        "title": "3. Verify Qualifiers",
+        "content": "Pay close attention to qualifiers like 'some,' 'most,' 'primarily,' and 'rarely.' Changing 'some' to 'all' turns a true statement into a wrong answer.",
+        "tip": "If an option exaggerates the scope of a sentence, eliminate it immediately."
+      }
+    ],
+    "questions": [
+      {
+        "id": "rw-info-02-q1",
+        "difficulty": "EASY",
+        "passage": "The coastal lighthouse built in 1894 originally burned whale oil, but engineers converted its lamp to kerosene in 1912 and finally to electric LEDs in 2018.",
+        "prompt": "According to the text, when was the lighthouse converted to kerosene?",
+        "options": ["1894", "1912", "1965", "2018"],
+        "correctIdx": 1,
+        "explanation": "The passage explicitly states engineers converted its lamp to kerosene in 1912."
+      },
+      {
+        "id": "rw-info-02-q2",
+        "difficulty": "EASY",
+        "passage": "To protect nesting seabirds, the island park closes its northern cliffs from April through July. The southern boardwalk and visitor museum remain open year-round.",
+        "prompt": "According to the text, which area of the park closes between April and July?",
+        "options": [
+          "The southern boardwalk",
+          "The visitor museum",
+          "The northern cliffs",
+          "The entire island park"
+        ],
+        "correctIdx": 2,
+        "explanation": "The first sentence specifies that only the northern cliffs close from April through July."
+      },
+      {
+        "id": "rw-info-02-q3",
+        "difficulty": "MEDIUM",
+        "passage": "A survey of ceramic workshops in Kyoto showed that while master potters still shape vessels by hand on kick wheels, nearly three-quarters now rely on electric kilns rather than wood-fired ovens for predictable temperature control.",
+        "prompt": "Why do most surveyed ceramic workshops use electric kilns?",
+        "options": [
+          "They are cheaper to ship from overseas.",
+          "They allow more reliable control over firing temperatures.",
+          "They eliminate the need to shape vessels by hand.",
+          "Wood-fired ovens are banned in Kyoto."
+        ],
+        "correctIdx": 1,
+        "explanation": "The text states they rely on electric kilns 'for predictable temperature control.'"
+      },
+      {
+        "id": "rw-info-02-q4",
+        "difficulty": "MEDIUM",
+        "passage": "During the 1920s, jazz radio broadcasts introduced urban musical styles to rural listeners across North America. However, early battery-powered radios were expensive, so neighbors often gathered in a single home to listen together.",
+        "prompt": "According to the text, why did neighbors often gather in one home to listen to the radio?",
+        "options": [
+          "Jazz broadcasts were only aired once a month.",
+          "Early battery-powered radios had a high cost.",
+          "Radio signals could only reach houses on hilltops.",
+          "Local governments required shared listening rooms."
+        ],
+        "correctIdx": 1,
+        "explanation": "The passage notes that early battery-powered radios were expensive, leading neighbors to share access."
+      },
+      {
+        "id": "rw-info-02-q5",
+        "difficulty": "MEDIUM",
+        "passage": "Geothermal greenhouses in Iceland stay warm through harsh winters by piping naturally heated underground water beneath the planting beds. This setup enables growers to cultivate tomatoes and cucumbers locally rather than importing them.",
+        "prompt": "According to the text, how do Icelandic geothermal greenhouses stay warm?",
+        "options": [
+          "By burning imported coal underground",
+          "By routing naturally heated subterranean water under the beds",
+          "By covering the roofs with thick blankets of snow",
+          "By using solar panels mounted on rooftops"
+        ],
+        "correctIdx": 1,
+        "explanation": "The text explicitly mentions piping naturally heated underground water beneath the planting beds."
+      },
+      {
+        "id": "rw-info-02-q6",
+        "difficulty": "HARD",
+        "passage": "While many migratory songbirds navigate by sensing Earth's magnetic field, researchers noted that juvenile birds on their very first autumn flight rely less on precise landmarks and more on an innate compass direction combined with star positions.",
+        "prompt": "According to the text, what distinguishes juvenile songbirds on their first autumn migration?",
+        "options": [
+          "They cannot sense Earth's magnetic field at all.",
+          "They depend less on specific landmarks than on an innate direction and stars.",
+          "They refuse to fly at night until their second year.",
+          "They only travel alongside adult birds of different species."
+        ],
+        "correctIdx": 1,
+        "explanation": "The sentence specifies juveniles rely less on precise landmarks and more on an innate compass direction and star positions."
+      },
+      {
+        "id": "rw-info-02-q7",
+        "difficulty": "HARD",
+        "passage": "Archival shipping ledgers from seventeenth-century Amsterdam reveal that spice cargoes were insured not solely against shipwrecks, but also against delays caused by unexpected winter ice in northern ports.",
+        "prompt": "What do the archival shipping ledgers indicate about insurance in seventeenth-century Amsterdam?",
+        "options": [
+          "Policies covered delays from winter ice in addition to shipwrecks.",
+          "Merchants refused to buy insurance for spice cargoes.",
+          "Only southern ports experienced unexpected delays.",
+          "Insurance rates were identical across all seasons."
+        ],
+        "correctIdx": 0,
+        "explanation": "The passage states spice cargoes were insured against both shipwrecks and delays caused by winter ice."
+      },
+      {
+        "id": "rw-info-02-q8",
+        "difficulty": "HARD",
+        "passage": "Botanist Dr. Lin measured seed germination in three soil types. Seeds planted in sandy loam sprouted in 5 days on average, whereas clay soils took 11 days because dense particles restricted oxygen flow to the roots.",
+        "prompt": "According to Dr. Lin's findings, why did seeds take longer to sprout in clay soils?",
+        "options": [
+          "Clay soils contained too much sunlight.",
+          "Dense clay particles limited oxygen reaching the roots.",
+          "Sandy loam evaporated water too slowly.",
+          "Seeds in clay soils were planted deeper than normal."
+        ],
+        "correctIdx": 1,
+        "explanation": "The text directly states clay soils took longer 'because dense particles restricted oxygen flow to the roots.'"
+      }
+    ]
+  },
+  {
+    "id": "rw-info-03",
+    "title": "Command of Textual Evidence",
+    "section": "READING",
+    "domain": "Information and Ideas",
+    "topic": "Textual Evidence",
+    "order": 3,
+    "description": "Select the quotation or finding that most directly supports or weakens a researcher's claim.",
+    "slides": [
+      {
+        "title": "1. Match the Claim Word-for-Word",
+        "content": "Evidence questions give you a hypothesis and ask which finding strengthens or weakens it. The right answer directly touches the exact variables in the claim.",
+        "tip": "Underline the key noun and verb in the claim before evaluating any choices."
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "Claim: 'Ancient builders used river barges to move granite blocks.' Strongest support: 'Quarry marks and barge dock remnants were found directly linking the granite site to the riverbank.'",
+        "example": "Weak trap: 'Granite is a very heavy rock.' (True, but doesn't prove barges were used.)",
+        "tip": "Ask: 'If this choice is true, does it actually prove the hypothesis more likely?'"
+      },
+      {
+        "title": "3. Weakening a Hypothesis",
+        "content": "To weaken a claim, look for counter-evidence—such as an alternative explanation or a finding that contradicts a core premise.",
+        "tip": "Do not pick an answer that merely mentions the topic without pushing against the claim."
+      }
+    ],
+    "questions": [
+      {
+        "id": "rw-info-03-q1",
+        "difficulty": "EASY",
+        "passage": "Dr. Morales proposes that the city's newly planted pollinator gardens have increased local butterfly populations.",
+        "prompt": "Which finding, if true, would most directly support Dr. Morales's claim?",
+        "options": [
+          "Annual surveys recorded 45% more butterfly sightings near the gardens than before they were planted.",
+          "The gardens cost less than repairing the park fountain.",
+          "Butterflies migrate south during cold winter months.",
+          "Several residents purchased gardening gloves at a local store."
+        ],
+        "correctIdx": 0,
+        "explanation": "A 45% rise in butterfly sightings near the newly planted gardens directly supports the claim."
+      },
+      {
+        "id": "rw-info-03-q2",
+        "difficulty": "EASY",
+        "passage": "Historian Kenji Sato argues that residents of the ancient village valued imported glassware as a symbol of wealth.",
+        "prompt": "Which discovery would best support Sato's argument?",
+        "options": [
+          "Glassware was found exclusively inside the largest, most ornate tombs.",
+          "Local clay pots were used for cooking everyday meals.",
+          "The village was built near a freshwater spring.",
+          "Glass can be recycled into new containers."
+        ],
+        "correctIdx": 0,
+        "explanation": "Finding imported glassware only in the wealthiest tombs directly links it to status and wealth."
+      },
+      {
+        "id": "rw-info-03-q3",
+        "difficulty": "MEDIUM",
+        "passage": "Ecologist Priya Nair contends that removing invasive reeds from a wetland restores native frog habitats within two years.",
+        "prompt": "Which finding would most directly weaken Nair's contention?",
+        "options": [
+          "Volunteers enjoyed working outdoors during the reed removal.",
+          "Two years after reed removal, native frog counts remained unchanged across every cleared plot.",
+          "Invasive reeds grow taller than most native grasses.",
+          "Wetlands often flood during heavy spring rains."
+        ],
+        "correctIdx": 1,
+        "explanation": "Zero change in frog counts after two years directly contradicts the claim that removal restores habitats in that timeframe."
+      },
+      {
+        "id": "rw-info-03-q4",
+        "difficulty": "MEDIUM",
+        "passage": "A musicologist claims that nineteenth-century composer Clara Weber wrote her final violin concerto specifically for a concert hall in Vienna with unusually long echo.",
+        "prompt": "Which quotation from Weber's letters best supports this claim?",
+        "options": [
+          "'I spent the summer resting quietly in the countryside.'",
+          "'Because Vienna's great hall holds each note for seconds, I have scored long pauses between every phrase.'",
+          "'My publisher prefers blue covers for printed scores.'",
+          "'Many young violinists practice scales every morning.'"
+        ],
+        "correctIdx": 1,
+        "explanation": "Weber explicitly states she adjusted her composition's pauses for Vienna's echoing hall."
+      },
+      {
+        "id": "rw-info-03-q5",
+        "difficulty": "MEDIUM",
+        "passage": "Astronomers hypothesize that a faint ring around a distant asteroid is formed by dust kicked up during micrometeorite impacts.",
+        "prompt": "Which observation would most directly support this hypothesis?",
+        "options": [
+          "The asteroid completes one rotation every nine hours.",
+          "Chemical analysis shows the ring particles match the exact mineral composition of the asteroid's surface.",
+          "Several unrelated comets passed through the inner solar system last decade.",
+          "The asteroid appears brighter through a larger telescope."
+        ],
+        "correctIdx": 1,
+        "explanation": "Matching mineral composition links the ring dust directly to material ejected from the asteroid's own surface."
+      },
+      {
+        "id": "rw-info-03-q6",
+        "difficulty": "HARD",
+        "passage": "Linguists studying island dialects argue that younger speakers are replacing traditional fishing terms with standard national vocabulary primarily due to digital media exposure.",
+        "prompt": "Which finding, if true, would most directly weaken this argument?",
+        "options": [
+          "Older islanders still use traditional terms daily.",
+          "Teens who rarely use digital media drop traditional fishing terms at the exact same rate as heavy media users.",
+          "Standard national dictionaries include thousands of modern words.",
+          "Fishing remains an important industry on neighboring islands."
+        ],
+        "correctIdx": 1,
+        "explanation": "If non-users of digital media lose the terms at the same rate, digital media is unlikely to be the primary cause."
+      },
+      {
+        "id": "rw-info-03-q7",
+        "difficulty": "HARD",
+        "passage": "An economist argues that longer school lunch breaks improve afternoon test performance by giving students adequate time to rest and eat nutritious meals.",
+        "prompt": "Which study result would most directly support the economist's argument?",
+        "options": [
+          "Schools that extended lunch from 20 to 40 minutes saw afternoon quiz scores rise significantly while morning scores stayed flat.",
+          "Most cafeterias serve both hot and cold options.",
+          "Students enjoy talking with friends during lunch.",
+          "Teachers prefer grading quizzes on Friday afternoons."
+        ],
+        "correctIdx": 0,
+        "explanation": "Afternoon scores rising specifically after lengthening lunch while morning scores stayed flat isolates the lunch effect."
+      },
+      {
+        "id": "rw-info-03-q8",
+        "difficulty": "HARD",
+        "passage": "Archaeologists claimed that obsidian arrowheads found at a mountain campsite proved local hunters traded with coastal communities 200 miles away.",
+        "prompt": "Which discovery would most directly undermine this claim?",
+        "options": [
+          "Obsidian blades can be sharpened more finely than flint.",
+          "Geochemical testing reveals an identical volcanic obsidian outcrop just 5 miles from the campsite.",
+          "Coastal communities relied heavily on fishing nets.",
+          "The mountain campsite was occupied only during summer months."
+        ],
+        "correctIdx": 1,
+        "explanation": "A nearby obsidian source provides a local explanation, undermining the need for long-distance coastal trade."
+      }
+    ]
+  },
+  {
+    "id": "rw-info-04",
+    "title": "Quantitative Data Evidence",
+    "section": "READING",
+    "domain": "Information and Ideas",
+    "topic": "Data Evidence",
+    "order": 4,
+    "description": "Use tables and numerical summaries accurately to complete evidence-based claims.",
+    "slides": [
+      {
+        "title": "1. Read Labels Before Numbers",
+        "content": "Before interpreting any quantitative note or table, check the units (percent vs. count), time period, and exact row/column headers.",
+        "tip": "A small number in percent can represent a huge raw count, and vice versa."
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "Data: 'Solar share grew from 10% in 2020 to 25% in 2025; wind share stayed at 15%.' Claim: 'Solar grew faster than wind.'",
+        "example": "Correct completion: 'Solar rose by 15 percentage points while wind remained flat at 15%.'",
+        "tip": "Be precise about the difference between percentage points and percent increase."
+      },
+      {
+        "title": "3. Spot Reversed Comparisons",
+        "content": "Wrong answers often invert the comparison (saying Group A was higher than Group B when the numbers show the opposite).",
+        "tip": "Double-check every 'higher,' 'lower,' 'more,' and 'less' against the raw numbers."
+      }
+    ],
+    "questions": [
+      {
+        "id": "rw-info-04-q1",
+        "difficulty": "EASY",
+        "passage": "A city transit report recorded average daily riders on three bus routes in May: Route A had 4,200 riders, Route B had 6,800 riders, and Route C had 3,100 riders.",
+        "prompt": "Which statement is accurately supported by the report?",
+        "options": [
+          "Route B served more daily riders than Route A and Route C.",
+          "Route C served the highest number of riders.",
+          "Route A served fewer riders than Route C.",
+          "All three routes served the same number of riders."
+        ],
+        "correctIdx": 0,
+        "explanation": "6,800 (Route B) is greater than both 4,200 (Route A) and 3,100 (Route C)."
+      },
+      {
+        "id": "rw-info-04-q2",
+        "difficulty": "EASY",
+        "passage": "In a school recycling drive, Grade 9 collected 120 kg of paper, Grade 10 collected 180 kg, and Grade 11 collected 150 kg.",
+        "prompt": "Which choice correctly compares the grades?",
+        "options": [
+          "Grade 10 collected 60 kg more paper than Grade 9.",
+          "Grade 9 collected the most paper overall.",
+          "Grade 11 collected less paper than Grade 9.",
+          "Grade 10 collected twice as much paper as Grade 11."
+        ],
+        "correctIdx": 0,
+        "explanation": "180 kg minus 120 kg equals 60 kg more paper."
+      },
+      {
+        "id": "rw-info-04-q3",
+        "difficulty": "MEDIUM",
+        "passage": "A café tracked drink orders for one week: Hot coffee made up 62% of orders on rainy days and 38% on sunny days, while iced tea rose from 14% on rainy days to 41% on sunny days.",
+        "prompt": "Which conclusion is best supported by the data?",
+        "options": [
+          "Customers shifted away from hot coffee toward iced tea on sunny days.",
+          "Iced tea was the most popular drink on rainy days.",
+          "Hot coffee orders increased on sunny days.",
+          "The café sold fewer total drinks on sunny days."
+        ],
+        "correctIdx": 0,
+        "explanation": "On sunny days, hot coffee dropped from 62% to 38% while iced tea jumped from 14% to 41%."
+      },
+      {
+        "id": "rw-info-04-q4",
+        "difficulty": "MEDIUM",
+        "passage": "A battery durability test showed Model X retained 92% capacity after 500 charges, Model Y retained 85%, and Model Z retained 78%.",
+        "prompt": "Which choice accurately uses the data to support a claim that Model X lasts longest?",
+        "options": [
+          "Model X kept 7 percentage points more capacity than Model Y and 14 points more than Model Z.",
+          "Model Z retained more capacity than Model X.",
+          "Model Y lost less capacity than Model X.",
+          "All three models dropped below 75% capacity."
+        ],
+        "correctIdx": 0,
+        "explanation": "92% - 85% = 7 points and 92% - 78% = 14 points."
+      },
+      {
+        "id": "rw-info-04-q5",
+        "difficulty": "MEDIUM",
+        "passage": "Agricultural data from 2024 indicates that Farm 1 produced 50 tons using drip irrigation and 8,000 liters of water per ton. Farm 2 produced 50 tons using flood irrigation and 14,500 liters of water per ton.",
+        "prompt": "Which statement best reflects the efficiency comparison?",
+        "options": [
+          "Both farms harvested equal output, but Farm 1 used far less water per ton.",
+          "Farm 2 produced twice as many tons as Farm 1.",
+          "Drip irrigation required more water per ton than flood irrigation.",
+          "Neither farm produced more than 40 tons."
+        ],
+        "correctIdx": 0,
+        "explanation": "Both produced 50 tons, while drip irrigation used 8,000 L/ton versus 14,500 L/ton."
+      },
+      {
+        "id": "rw-info-04-q6",
+        "difficulty": "HARD",
+        "passage": "Surveyed commuters reported average one-way travel times before and after a bike lane opened: cyclists dropped from 28 to 21 minutes, bus riders dropped from 35 to 31 minutes, and car drivers stayed at 24 minutes.",
+        "prompt": "Which claim is strictly supported by the survey?",
+        "options": [
+          "Travel times improved for cyclists and bus riders without slowing car drivers.",
+          "Car drivers experienced the largest drop in travel time.",
+          "Bus riders now travel faster than cyclists.",
+          "Car travel time doubled after the lane opened."
+        ],
+        "correctIdx": 0,
+        "explanation": "Cyclists saved 7 min, bus riders saved 4 min, and car drivers remained unchanged at 24 min."
+      },
+      {
+        "id": "rw-info-04-q7",
+        "difficulty": "HARD",
+        "passage": "A software team logged bugs fixed per release: Release 1 fixed 18 bugs (6 critical), Release 2 fixed 24 bugs (4 critical), and Release 3 fixed 20 bugs (1 critical).",
+        "prompt": "Which trend is supported by the release log?",
+        "options": [
+          "The number of critical bugs fixed declined steadily across the three releases.",
+          "Total bugs fixed increased in every single release.",
+          "Release 3 fixed more critical bugs than Release 1.",
+          "Release 1 fixed the highest total number of bugs."
+        ],
+        "correctIdx": 0,
+        "explanation": "Critical bugs declined from 6 to 4 to 1 across Releases 1, 2, and 3."
+      },
+      {
+        "id": "rw-info-04-q8",
+        "difficulty": "HARD",
+        "passage": "Energy output in megawatts for three plants was recorded: Plant Alpha rose from 100 to 120 MW, Plant Beta fell from 200 to 180 MW, and Plant Gamma rose from 50 to 75 MW.",
+        "prompt": "Which plant experienced the largest percentage increase in output?",
+        "options": [
+          "Plant Alpha (+20%)",
+          "Plant Beta (-10%)",
+          "Plant Gamma (+50%)",
+          "Plant Alpha and Plant Gamma tied."
+        ],
+        "correctIdx": 2,
+        "explanation": "Plant Gamma increased by 25 MW out of 50 MW, which is a +50% increase—higher than Alpha's +20%."
+      }
+    ]
+  },
+  {
+    "id": "rw-info-05",
+    "title": "Making Logical Inferences",
+    "section": "READING",
+    "domain": "Information and Ideas",
+    "topic": "Inferences",
+    "order": 5,
+    "description": "Complete passages with the single conclusion that logically follows from the given premises.",
+    "slides": [
+      {
+        "title": "1. Follow the Chain of Logic",
+        "content": "Inference questions end with a blank and ask 'Which choice most logically completes the text?' The right answer is the direct consequence of the final two sentences.",
+        "tip": "Think of the passage like a math equation: Premise A + Premise B = Conclusion C."
+      },
+      {
+        "title": "2. Worked Example",
+        "content": "Premise: 'Species X survives only in cold mountain streams. Climate models predict those streams will warm significantly.'",
+        "example": "Logical inference: 'Therefore, Species X will likely lose suitable habitat unless it adapts or migrates.'",
+        "tip": "Stay conservative—avoid dramatic predictions that go beyond the given evidence."
+      },
+      {
+        "title": "3. Watch for Contrast Words",
+        "content": "Words like 'however,' 'although,' and 'unless' flip the direction of the logic right before the blank.",
+        "tip": "Always re-read the sentence immediately preceding the blank before choosing."
+      }
+    ],
+    "questions": [
+      {
+        "id": "rw-info-05-q1",
+        "difficulty": "EASY",
+        "passage": "All students who pass the safety orientation may use the woodworking shop. Marcus has not yet completed the safety orientation; therefore, _____",
+        "prompt": "Which choice most logically completes the text?",
+        "options": [
+          "he is not yet permitted to use the woodworking shop.",
+          "he will become a master carpenter this semester.",
+          "the woodworking shop is closed permanently.",
+          "he has already built a bookshelf."
+        ],
+        "correctIdx": 0,
+        "explanation": "Since passing the orientation is required, Marcus cannot use the shop yet."
+      },
+      {
+        "id": "rw-info-05-q2",
+        "difficulty": "EASY",
+        "passage": "Unlike deciduous trees that drop their leaves each autumn, evergreen pines keep their needles year-round. Consequently, in a forest dominated by evergreens, _____",
+        "prompt": "Which choice most logically completes the text?",
+        "options": [
+          "branches remain green even during winter months.",
+          "trees cannot grow taller than three feet.",
+          "snow never falls on the forest floor.",
+          "no animals can survive in the area."
+        ],
+        "correctIdx": 0,
+        "explanation": "Because evergreens retain needles all year, the branches stay green in winter."
+      },
+      {
+        "id": "rw-info-05-q3",
+        "difficulty": "MEDIUM",
+        "passage": "When a museum displays fragile textiles under bright spotlights, pigments fade noticeably within months. Switching to low-UV LED lighting slows fading dramatically. Thus, museums aiming to preserve original colors over decades should _____",
+        "prompt": "Which choice most logically completes the text?",
+        "options": [
+          "replace bright spotlights with low-UV LED fixtures.",
+          "paint over the textiles every summer.",
+          "stop collecting historical artifacts altogether.",
+          "place the textiles outdoors in direct sunlight."
+        ],
+        "correctIdx": 0,
+        "explanation": "Low-UV LEDs slow fading, so adopting them supports long-term color preservation."
+      },
+      {
+        "id": "rw-info-05-q4",
+        "difficulty": "MEDIUM",
+        "passage": "Coral reefs thrive within a narrow range of water temperatures. Even a prolonged rise of 1.5°C stresses corals and triggers bleaching. Marine biologists therefore expect that oceans warming steadily will _____",
+        "prompt": "Which choice most logically completes the text?",
+        "options": [
+          "increase the frequency of coral bleaching events.",
+          "make coral reefs completely immune to temperature changes.",
+          "turn deep ocean trenches into tropical reefs.",
+          "eliminate all marine algae within a single week."
+        ],
+        "correctIdx": 0,
+        "explanation": "Steady warming pushes temperatures above the narrow threshold, increasing bleaching."
+      },
+      {
+        "id": "rw-info-05-q5",
+        "difficulty": "MEDIUM",
+        "passage": "To reduce food waste, a bakery began discounting unsold loaves by 50% after 5:00 p.m. Over the next month, leftover bread dropped by 70%, suggesting that _____",
+        "prompt": "Which choice most logically completes the text?",
+        "options": [
+          "price incentives can effectively shift customer demand toward end-of-day inventory.",
+          "customers stopped buying bread during morning hours.",
+          "the bakery used lower-quality flour after 5:00 p.m.",
+          "discounts never influence shopping behavior."
+        ],
+        "correctIdx": 0,
+        "explanation": "The 70% drop in leftovers shows the 50% discount motivated buyers to purchase late-day loaves."
+      },
+      {
+        "id": "rw-info-05-q6",
+        "difficulty": "HARD",
+        "passage": "Archaeologists assumed a certain bronze tool was purely ceremonial because its edge was dull. However, wear analysis revealed microscopic wood fibers embedded along the tip, implying that _____",
+        "prompt": "Which choice most logically completes the text?",
+        "options": [
+          "the tool may have been used for practical woodworking rather than only ceremonies.",
+          "bronze cannot come into contact with wood.",
+          "archaeologists never inspect tools under microscopes.",
+          "the site had no access to metal ores."
+        ],
+        "correctIdx": 0,
+        "explanation": "Embedded wood fibers suggest practical woodworking use, challenging the purely ceremonial assumption."
+      },
+      {
+        "id": "rw-info-05-q7",
+        "difficulty": "HARD",
+        "passage": "Because sound travels roughly four times faster in water than in air, marine mammals can communicate over far greater distances than land mammals. However, rising engine noise from cargo ships can mask those calls, meaning that _____",
+        "prompt": "Which choice most logically completes the text?",
+        "options": [
+          "heavy shipping traffic may interfere with long-distance marine communication.",
+          "whales will switch to communicating through air.",
+          "sound travels slower in seawater than previously measured.",
+          "cargo ships produce no measurable underwater vibrations."
+        ],
+        "correctIdx": 0,
+        "explanation": "Engine noise masking underwater calls logically disrupts marine mammal communication."
+      },
+      {
+        "id": "rw-info-05-q8",
+        "difficulty": "HARD",
+        "passage": "A city offered free subway passes for one month to residents who normally drove alone. After the trial ended, 35% of participants continued riding the subway even at full fare, indicating that _____",
+        "prompt": "Which choice most logically completes the text?",
+        "options": [
+          "temporary free access can help some commuters form lasting public-transit habits.",
+          "zero drivers value convenience when commuting.",
+          "subway fares were permanently abolished.",
+          "traffic congestion disappeared across the entire city."
+        ],
+        "correctIdx": 0,
+        "explanation": "Keeping 35% of riders after the free trial ended shows temporary incentives can build lasting habits."
+      }
+    ]
+  }
+]
