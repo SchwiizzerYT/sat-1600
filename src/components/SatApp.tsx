@@ -120,6 +120,12 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <Link
+              href="/pricing"
+              className="px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827] hover:bg-stone-50"
+            >
+              Pricing
+            </Link>
             {/* Snowfall Toggle */}
             <button
               onClick={() => setSnowEnabled((s) => !s)}

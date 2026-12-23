@@ -27,6 +27,7 @@ import type {
   QuestionItem,
 } from "@/types/sat";
 import { MathText } from "@/components/MathText";
+import { AdminBillingPanel } from "@/components/AdminBillingPanel";
 
 const ACTION_LABELS: Record<string, string> = {
   LOGIN: "Signed In",
@@ -769,6 +770,9 @@ export default function AdminDashboardPage() {
             </form>
           </section>
         </div>
+
+        {/* Billing, Plans & Click Payments */}
+        <AdminBillingPanel />
 
         {/* Existing Content List (Search & Delete) */}
         <section className="rounded-3xl bg-white border border-stone-200 p-6 shadow-xs space-y-4">

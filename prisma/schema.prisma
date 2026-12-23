@@ -22,9 +22,11 @@ model User {
   lastLogoutAt  DateTime?
   lastActiveAt  DateTime?
   currentTarget String?       // Exact lesson or question ID being solved
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
   logs          ActivityLog[]
+  subscriptions Subscription[]
+  payments      Payment[]
 }
 
 model Lesson {
@@ -57,7 +59,49 @@ model ActivityLog {
   id        String   @id @default(cuid())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  action    String   // "LOGIN" | "LOGOUT" | "HEARTBEAT" | "ANSWER_CORRECT" | "ANSWER_WRONG" | "LESSON_COMPLETE" | "PASSWORD_RESET"
+  action    String   // "LOGIN" | "LOGOUT" | "HEARTBEAT" | "ANSWER_CORRECT" | "ANSWER_WRONG" | "LESSON_COMPLETE" | "PASSWORD_RESET" | "PREMIUM_GRANTED"
   detail    String?
   createdAt DateTime @default(now())
+}
+
+model Plan {
+  id            String         @id @default(cuid())
+  slug          String         @unique // "free" | "premium-monthly" | "premium-3-months"
+  name          String
+  priceUzs      Int            @default(0)
+  durationDays  Int            @default(30)
+  featuresJson  String         // JSON array of strings
+  isVisible     Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  subscriptions Subscription[]
+  payments      Payment[]
+}
+
+model Subscription {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId    String
+  plan      Plan     @relation(fields: [planId], references: [id], onDelete: Restrict)
+  status    String   @default("ACTIVE") // "ACTIVE" | "EXPIRED" | "CANCELLED"
+  startsAt  DateTime @default(now())
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Payment {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId          String
+  plan            Plan     @relation(fields: [planId], references: [id], onDelete: Restrict)
+  amountUzs       Int
+  provider        String   @default("CLICK") // "CLICK" | "MANUAL" | "TEST"
+  status          String   @default("PENDING") // "PENDING" | "PREPARED" | "COMPLETED" | "CANCELLED" | "FAILED"
+  clickTransId    String?  @unique
+  merchantTransId String   @unique
+  errorNote       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
