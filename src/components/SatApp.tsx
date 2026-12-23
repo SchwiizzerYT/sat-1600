@@ -15,6 +15,8 @@ import {
   Trophy,
   Play,
   User as UserIcon,
+  CreditCard,
+  Target,
 } from "lucide-react";
 import type { LessonItem, QuestionItem, UserProfile } from "@/types/sat";
 import { useActivityTracker } from "@/hooks/useActivityTracker";
@@ -119,62 +121,84 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <Link
               href="/pricing"
-              className="px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827] hover:bg-stone-50"
+              title="Pricing"
+              className="group inline-flex items-center px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827] hover:bg-stone-50 transition-all"
             >
-              Pricing
+              <CreditCard className="w-4 h-4 text-amber-600 shrink-0" />
+              <span className="max-w-0 overflow-hidden group-hover:max-w-[90px] group-hover:ml-1.5 group-focus-visible:max-w-[90px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
+                Pricing
+              </span>
             </Link>
             {/* Snowfall Toggle */}
             <button
               onClick={() => setSnowEnabled((s) => !s)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+              className={`group inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                 snowEnabled
                   ? "bg-amber-50 border-amber-300 text-amber-900"
                   : "bg-white border-stone-200 text-stone-600"
               }`}
               title="Toggle New Year Snowfall"
             >
-              <Snowflake className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">
+              <Snowflake className="w-4 h-4 shrink-0" />
+              <span className="max-w-0 overflow-hidden group-hover:max-w-[80px] group-hover:ml-1.5 group-focus-visible:max-w-[80px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
                 {snowEnabled ? "Snow On" : "Snow Off"}
               </span>
             </button>
 
             {user ? (
               <>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
-                  <Flame className="w-4 h-4 text-amber-500 fill-amber-500" />
+                <div
+                  title="Daily Streak"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800"
+                >
+                  <Flame className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0" />
                   {user.streak}d
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827]">
-                  <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                <div
+                  title="Total XP"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827]"
+                >
+                  <Trophy className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   {user.xp} XP
                 </div>
                 {user.targetLevel && (
-                  <div className="hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-stone-100 border border-stone-200 text-[11px] font-bold text-stone-700">
-                    {user.targetLevel}
+                  <div
+                    title={`Target: ${user.targetLevel}`}
+                    className="group hidden md:inline-flex items-center px-2.5 py-1.5 rounded-xl bg-stone-100 border border-stone-200 text-[11px] font-bold text-stone-700 cursor-default"
+                  >
+                    <Target className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <span className="max-w-0 overflow-hidden group-hover:max-w-[140px] group-hover:ml-1.5 transition-all duration-200 whitespace-nowrap">
+                      {user.targetLevel}
+                    </span>
                   </div>
                 )}
 
                 {user.role === "ADMIN" && (
                   <Link
                     href="/admin"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111827] text-white text-xs font-bold hover:bg-stone-800"
+                    title="Admin Panel"
+                    className="group inline-flex items-center px-2.5 py-1.5 rounded-xl bg-[#111827] text-white text-xs font-bold hover:bg-stone-800 transition-all"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                    Admin
+                    <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
+                    <span className="max-w-0 overflow-hidden group-hover:max-w-[80px] group-hover:ml-1.5 group-focus-visible:max-w-[80px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
+                      Admin
+                    </span>
                   </Link>
                 )}
 
                 <div className="relative">
                   <button
                     onClick={() => setProfileOpen((p) => !p)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827] hover:bg-stone-50"
+                    title={user.name}
+                    className="group inline-flex items-center px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827] hover:bg-stone-50 transition-all"
                   >
-                    <UserIcon className="w-3.5 h-3.5 text-amber-600" />
-                    <span className="hidden sm:inline">{user.name}</span>
+                    <UserIcon className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span className="max-w-0 overflow-hidden group-hover:max-w-[140px] group-hover:ml-1.5 group-focus-visible:max-w-[140px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
+                      {user.name}
+                    </span>
                   </button>
 
                   {profileOpen && (
@@ -211,10 +235,13 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
 
                 <button
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-stone-600 hover:text-rose-700"
+                  title="Sign Out"
+                  className="group inline-flex items-center px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-stone-600 hover:text-rose-700 transition-all"
                 >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Sign Out</span>
+                  <LogOut className="w-4 h-4 shrink-0" />
+                  <span className="max-w-0 overflow-hidden group-hover:max-w-[80px] group-hover:ml-1.5 group-focus-visible:max-w-[80px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
+                    Sign Out
+                  </span>
                 </button>
               </>
             ) : (
