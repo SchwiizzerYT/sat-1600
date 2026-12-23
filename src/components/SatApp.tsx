@@ -15,7 +15,6 @@ import {
   Trophy,
   Play,
   User as UserIcon,
-  CreditCard,
   Target,
 } from "lucide-react";
 import type { LessonItem, QuestionItem, UserProfile } from "@/types/sat";
@@ -122,16 +121,6 @@ export function SatApp({ initialUser, lessons, allQuestions }: SatAppProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/pricing"
-              title="Pricing"
-              className="group inline-flex items-center px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#111827] hover:bg-stone-50 transition-all"
-            >
-              <CreditCard className="w-4 h-4 text-amber-600 shrink-0" />
-              <span className="max-w-0 overflow-hidden group-hover:max-w-[90px] group-hover:ml-1.5 group-focus-visible:max-w-[90px] group-focus-visible:ml-1.5 transition-all duration-200 whitespace-nowrap">
-                Pricing
-              </span>
-            </Link>
             {/* Snowfall Toggle */}
             <button
               onClick={() => setSnowEnabled((s) => !s)}
