@@ -156,7 +156,7 @@ export function AuthModal({
             initial={{ scale: 0.95, y: 12 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.95, y: 12 }}
-            className="w-full max-w-md rounded-2xl bg-[#FAF9F6] border border-stone-200 shadow-2xl p-6 relative"
+            className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[20px] bg-[#FAF9F6] border-2 border-[#E5E5E5] shadow-2xl p-6 relative"
           >
             <button
               onClick={onClose}
@@ -170,8 +170,10 @@ export function AuthModal({
               <Sparkles className="w-4 h-4" />
               <span>SAT 1600 New Year Edition</span>
             </div>
-            <h2 className="text-2xl font-bold text-[#111827] mb-4">
-              {mode === "login"
+            <h2 className="text-2xl font-extrabold text-[#111827] mb-4">
+              {mode === "otp"
+                ? "Sign in with Gmail Code"
+                : mode === "login"
                 ? "Welcome back"
                 : step === 1
                 ? "Step 1: Your SAT Goal"

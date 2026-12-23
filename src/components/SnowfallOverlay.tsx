@@ -21,7 +21,7 @@ export function SnowfallOverlay({ active }: { active: boolean }) {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-40 overflow-hidden motion-reduce:hidden"
       aria-hidden="true"
     >
       {flakes.map((flake) => (
